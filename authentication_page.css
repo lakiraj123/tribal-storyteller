@@ -1,0 +1,65 @@
+/* authentication_page.css - page-specific styles for Authentication Page */
+/* Use brand typography */
+body {
+    font-family: "Poppins", var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+    }
+/* Auth card spacing and max width feel */
+.auth-card {
+    overflow: hidden
+    }
+.auth-card .card-header {
+    background: var(--surface-muted)
+    }
+/* Social buttons */
+.btn-social {
+    border: 1px solid var(--border-color);
+    background: var(--surface-0);
+    font-weight: 600
+    }
+.btn-social:hover {
+    background: var(--neutral-soft)
+    }
+.btn-google {
+    color: #202124
+    }
+.btn-microsoft {
+    color: #000
+    }
+.btn-apple {
+    color: #000
+    }
+/* OTP input boxes */
+#otpBoxContainer .otp-box {
+    width: 44px;
+    height: 48px;
+    font-size: 1.25rem
+    }
+#otpBoxContainer .otp-box:focus {
+    box-shadow: var(--focus-ring);
+    border-color: var(--color-primary)
+    }
+/* Resend button compact countdown */
+#btnResendOtp[disabled] {
+    opacity: 0.7;
+    cursor: not-allowed
+    }
+#resendCountdown {
+    margin-left: 2px
+    }
+/* Page header view switcher integration */
+.view-switcher .option {
+    user-select: none
+    }
+/* Tables in demo accounts */
+.table-theme thead th {
+    top: auto;
+    position: sticky
+    }
+/* Responsive tweaks */
+@media (max-width: 575.98px) {
+    #otpBoxContainer .otp-box {
+        width: 38px;
+        height: 44px;
+        font-size: 1.125rem
+        }
+    }

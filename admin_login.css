@@ -1,0 +1,41 @@
+/* admin_login.css - Page-specific styles for Admin Login Page */
+/* Use brand typography */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Centering container inherits from theme; fine-tune spacing */
+main {
+    background: transparent
+    }
+/* Leverage themed container, refine width for login */
+.login-form-container {
+    max-width: 560px;
+    /* slightly wider on desktop for clarity */
+    }
+/* Input group aesthetics */
+.input-group-text {
+    min-width: 44px;
+    justify-content: center
+    }
+/* Toggle icon hover feedback already themed; make click area clearer */
+#passwordGroup .toggle-visibility-icon {
+    border-left: 0
+    }
+/* Error alert smoothness */
+#errorAlert {
+    transition: opacity 0.2s ease
+    }
+/* Button state height consistency */
+#loginBtn {
+    min-height: 44px
+    }
+/* Badge soft alignment within header */
+.badge-soft.secondary {
+    font-weight: 600
+    }
+/* Responsive tweaks */
+@media (max-width: 575.98px) {
+    .login-form-container {
+        padding: var(--space-4)
+        }
+    }

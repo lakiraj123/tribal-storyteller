@@ -1,0 +1,70 @@
+/* content_review_page.css - Page-specific styles for Content Review Page */
+/* Use Poppins for this page while respecting the global theme */
+body {
+    font-family: "Poppins", var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+    }
+/* Layout: account for the fixed admin sidebar on md+ screens */
+@media (min-width: 768px) {
+    #mainContent {
+        margin-left: 280px
+        }
+    }
+/* Text display area styling */
+.text-display {
+    max-height: 420px;
+    min-height: 220px;
+    overflow: auto
+    }
+.text-display .word {
+    transition: background-color 0.15s ease, color 0.15s ease
+    }
+.text-display .word.active {
+    background: var(--primary-soft);
+    color: var(--text-strong);
+    border-radius: 6px
+    }
+/* Sticky curation actions on md+ */
+.sticky-md {
+    position: static
+    }
+@media (min-width: 768px) {
+    .sticky-md {
+        position: sticky;
+        top: 84px
+        }
+    }
+/* Improve card header titles alignment */
+.card-header .title .widget-title {
+    font-weight: 600
+    }
+/* Toast style subtle border and shadow already in theme; ensure width on mobile */
+#actionToast {
+    min-width: 260px
+    }
+/* Make the quality chart container reasonable height */
+#qualityChart {
+    max-height: 220px
+    }
+/* Logs table tweaks */
+#logsTable tbody tr td {
+    vertical-align: middle
+    }
+#logsTable .btn-group .btn {
+    border-color: var(--border-color)
+    }
+/* Breadcrumb spacing fine-tune */
+.breadcrumb {
+    padding-top: 0
+    }
+/* Image skeleton spacing */
+#imageSkeleton + img {
+    margin-top: -220px
+    }
+/* Responsive adjustments */
+@media (max-width: 575.98px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px
+        }
+    }

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Tribal Storyteller — Home
+  </title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Global Theme CSS -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page-specific CSS -->
+  <link href="home_page.css" rel="stylesheet"/>
+ </head>
+ <body class="d-flex flex-column min-vh-100">
+  <!-- Header (Public Experience Header) -->
+  <style>
+   .ts-public-navbar { background: #ffffff; border-bottom: 1px solid #eee; }
+    .ts-brand-title { color: var(--ts-secondary); font-weight: 600; }
+    .ts-search-input { border:1px solid #ddd; }
+    .ts-action-btn { color:#444; }
+    .ts-action-btn:hover { color: var(--ts-secondary); }
+    .ts-badge-dot { position:absolute; top:0; right:0; width:8px; height:8px; background: var(--ts-primary); border-radius:50%; }
+  </style>
+  <header class="ts-public-navbar sticky-top">
+   <nav class="navbar navbar-expand-lg px-2 px-md-3">
+    <div class="container-fluid">
+     <div class="d-flex align-items-center">
+      <button aria-controls="publicSidebar" class="btn me-2 d-lg-none" data-bs-target="#publicSidebar" data-bs-toggle="offcanvas" type="button">
+       <i class="fa-solid fa-bars">
+       </i>
+      </button>
+      <a class="navbar-brand d-flex align-items-center" href="./home_page.html">
+       <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tribal-logo/68/68';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px"/>
+       <span class="ts-brand-title">
+        Tribal Storyteller
+       </span>
+      </a>
+     </div>
+     <div class="d-none d-md-flex flex-grow-1 px-3">
+      <form action="./search_results.html" class="w-100" method="GET" role="search">
+       <div class="input-group">
+        <input aria-label="Search" class="form-control ts-search-input" name="q" placeholder="Search by tribe name..." type="search"/>
+        <button class="btn btn-outline-secondary" type="submit">
+         <i class="fa-solid fa-magnifying-glass">
+         </i>
+        </button>
+       </div>
+      </form>
+     </div>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2 d-none d-md-block">
+       <a class="btn btn-sm btn-outline-secondary" href="./search_results.html?category=Folk%20Stories">
+        Folk Stories
+       </a>
+      </li>
+      <li class="nav-item position-relative me-2">
+       <a class="ts-action-btn nav-link position-relative" href="./content_page.html" title="Notifications">
+        <i class="fa-solid fa-bell">
+        </i>
+        <span class="ts-badge-dot">
+        </span>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" role="button">
+        <i class="fa-solid fa-circle-user fa-lg me-1">
+        </i>
+        <span>
+         Account
+        </span>
+       </a>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./authentication_page.html">
+          Login / Sign Up
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./settings.html" onclick="event.preventDefault(); Swal.fire('Settings','Settings screen coming soon.','info');">
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="#" onclick="event.preventDefault(); Swal.fire('Logged out','You have been logged out.','success');">
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </nav>
+  </header>
+  <div class="container-fluid flex-grow-1">
+   <div class="row g-0">
+    <!-- Sidebar (Public Experience Sidebar) only on pages that need it - home_page requires it -->
+    <div class="col-md-auto">
+     <style>
+      :root { --ts-primary:#f08e1b; --ts-secondary:#9a296a; }
+          #publicSidebar.offcanvas, #publicSidebar .offcanvas-body { background-color: var(--ts-secondary); color:#fff; }
+          #publicSidebar .brand-area { background: rgba(0,0,0,0.1); }
+          #publicSidebar .nav-link { color:#ffffffcc; border-radius:.5rem; padding:.5rem .75rem; }
+          #publicSidebar .nav-link:hover { color:#fff; background: rgba(255,255,255,0.12); }
+          #publicSidebar .nav-link.active { color:#1b0a11; background:#fff; }
+          #publicSidebar .submenu .nav-link { padding-left:1.75rem; }
+          #publicSidebar .quick-action { background: var(--ts-primary); color:#222; border:none; }
+          #publicSidebar .quick-action:hover { filter: brightness(0.95); }
+     </style>
+     <div class="offcanvas offcanvas-start offcanvas-md show border-0" data-bs-backdrop="false" data-bs-scroll="true" id="publicSidebar" style="width:280px;" tabindex="-1">
+      <div class="offcanvas-header brand-area align-items-center">
+       <a class="d-flex align-items-center text-decoration-none" href="./home_page.html">
+        <img alt="Tribal Storyteller Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tribal-logo-2/72/72';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:36px;"/>
+        <span class="fw-semibold text-white">
+         Tribal Storyteller
+        </span>
+       </a>
+       <button aria-label="Close" class="btn btn-sm btn-light d-md-none" data-bs-dismiss="offcanvas" type="button">
+        <i class="fa-solid fa-xmark">
+        </i>
+       </button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+       <div class="d-flex align-items-center mb-3">
+        <i class="fa-solid fa-circle-user fa-2xl me-2">
+        </i>
+        <div>
+         <div class="fw-semibold">
+          Guest/User
+         </div>
+         <small class="text-white-50">
+          Public Experience
+         </small>
+        </div>
+       </div>
+       <nav>
+        <ul class="nav nav-pills flex-column gap-1">
+         <li class="nav-item">
+          <a class="nav-link active" href="./home_page.html">
+           <i class="fa-solid fa-house me-2">
+           </i>
+           Home
+          </a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="./map_page.html">
+           <i class="fa-solid fa-map me-2">
+           </i>
+           Explore Map
+          </a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="./search_results.html">
+           <i class="fa-solid fa-magnifying-glass me-2">
+           </i>
+           Search
+          </a>
+         </li>
+         <li class="nav-item">
+          <a aria-controls="publicCategoriesCollapse" aria-expanded="false" class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#publicCategoriesCollapse" role="button">
+           <span>
+            <i class="fa-solid fa-list me-2">
+            </i>
+            Categories
+           </span>
+           <i class="fa-solid fa-chevron-down small">
+           </i>
+          </a>
+          <div class="collapse submenu" id="publicCategoriesCollapse">
+           <ul class="nav flex-column ms-1 mt-1">
+            <li>
+             <a class="nav-link" href="./search_results.html?category=Folk%20Stories">
+              <i class="fa-solid fa-book-open me-2">
+              </i>
+              Folk Stories
+             </a>
+            </li>
+            <li>
+             <a class="nav-link" href="./search_results.html?category=Songs">
+              <i class="fa-solid fa-music me-2">
+              </i>
+              Songs
+             </a>
+            </li>
+            <li>
+             <a class="nav-link" href="./search_results.html?category=Festivals">
+              <i class="fa-solid fa-drum me-2">
+              </i>
+              Festivals
+             </a>
+            </li>
+            <li>
+             <a class="nav-link" href="./search_results.html?category=Temple%20Legends">
+              <i class="fa-solid fa-gopuram me-2">
+              </i>
+              Temple Legends
+             </a>
+            </li>
+           </ul>
+          </div>
+         </li>
+         <li class="nav-item mt-2">
+          <a class="nav-link" href="./content_page.html">
+           <i class="fa-solid fa-circle-question me-2">
+           </i>
+           Help
+          </a>
+         </li>
+        </ul>
+       </nav>
+       <div class="mt-auto">
+        <a class="btn quick-action w-100" href="./map_page.html">
+         <i class="fa-solid fa-compass me-2">
+         </i>
+         Start Exploring
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Main Content -->
+    <main class="col px-3 px-md-4 py-3 py-md-4" id="mainContent">
+     <!-- Dismissible welcome alert (feedback area) -->
+     <div class="alert alert-info alert-dismissible fade show" role="alert">
+      <i class="fa-solid fa-sparkles me-1">
+      </i>
+      Welcome to Tribal Storyteller — preserve, discover, and share indigenous heritage.
+      <button aria-label="Close" class="btn-close" data-bs-dismiss="alert" type="button">
+      </button>
+     </div>
+     <!-- Hero Section -->
+     <section class="home-hero app-card overflow-hidden position-relative mb-4">
+      <div class="row g-0 align-items-center">
+       <div class="col-12 col-lg-7 p-4 p-md-5">
+        <h1 class="display-5 fw-bold mb-3">
+         Tribal Storyteller
+        </h1>
+        <p class="lead mb-4">
+         A community platform to safeguard and celebrate the living memories of tribes through folk stories, songs, festivals, and temple legends. Start your journey across cultures with our interactive map.
+        </p>
+        <div class="d-flex gap-2">
+         <a class="btn btn-primary btn-lg" href="./map_page.html" id="ctaStartExploring">
+          <i class="fa-solid fa-compass me-2">
+          </i>
+          Start Exploring
+         </a>
+         <a class="btn btn-light btn-lg" href="./search_results.html">
+          <i class="fa-solid fa-magnifying-glass me-2">
+          </i>
+          Browse
+         </a>
+        </div>
+        <div class="d-flex align-items-center gap-3 mt-3 text-muted small">
+         <span>
+          <i class="fa-solid fa-circle-check text-success me-1">
+          </i>
+          Community-curated
+         </span>
+         <span>
+          <i class="fa-solid fa-shield-halved text-info me-1">
+          </i>
+          Respectful &amp; ethical
+         </span>
+         <span>
+          <i class="fa-solid fa-globe text-secondary me-1">
+          </i>
+          Pan-regional
+         </span>
+        </div>
+       </div>
+       <div class="col-12 col-lg-5 p-3 p-md-4 d-none d-lg-block">
+        <div class="hero-visual rounded-3 shadow-1 position-relative">
+         <img alt="Cultural landscape" class="w-100 h-100 object-fit-cover rounded-3" onerror="this.onerror=null;this.src='https://picsum.photos/id/1015/900/600';" src="https://picsum.photos/seed/tribal-hero/900/600"/>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Highlights -->
+     <section class="container-max mb-4">
+      <div class="row g-3 g-md-4">
+       <div class="col-12 col-md-4">
+        <div class="metric-card h-100">
+         <div class="d-flex align-items-center justify-content-between">
+          <div class="widget-title">
+           Preserve Heritage
+          </div>
+          <i class="fa-solid fa-feather-pointed text-warning fa-lg">
+          </i>
+         </div>
+         <p class="mb-0 text-muted">
+          Document oral histories and rituals with respect, consent, and accuracy.
+         </p>
+        </div>
+       </div>
+       <div class="col-12 col-md-4">
+        <div class="metric-card h-100">
+         <div class="d-flex align-items-center justify-content-between">
+          <div class="widget-title">
+           Discover on the Map
+          </div>
+          <i class="fa-solid fa-map-location-dot text-info fa-lg">
+          </i>
+         </div>
+         <p class="mb-0 text-muted">
+          Explore stories geographically to understand cultural landscapes.
+         </p>
+        </div>
+       </div>
+       <div class="col-12 col-md-4">
+        <div class="metric-card h-100">
+         <div class="d-flex align-items-center justify-content-between">
+          <div class="widget-title">
+           Contribute
+          </div>
+          <i class="fa-solid fa-hand-holding-heart text-success fa-lg">
+          </i>
+         </div>
+         <p class="mb-0 text-muted">
+          Share knowledge responsibly to help keep traditions alive.
+         </p>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Community Activity (Chart) -->
+     <section class="app-card mb-4">
+      <div class="card-header">
+       <div class="title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-chart-line text-primary">
+        </i>
+        <span class="widget-title">
+         Community Activity
+        </span>
+       </div>
+       <div class="text-muted small">
+        Uploads per month
+       </div>
+      </div>
+      <div class="card-body">
+       <div class="skeleton" id="chartSkeleton" style="height:240px;">
+       </div>
+       <canvas aria-label="Uploads per month" class="d-none" height="100" id="activityChart" role="img">
+       </canvas>
+      </div>
+     </section>
+     <!-- Featured Stories (Table preview) -->
+     <section class="app-card mb-4">
+      <div class="card-header">
+       <div class="title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-star text-warning">
+        </i>
+        <span class="widget-title">
+         Featured Stories
+        </span>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <input class="form-control form-control-sm" id="tableFilter" placeholder="Filter by title, tribe, category" type="text"/>
+        <a class="btn btn-sm btn-light" href="./search_results.html">
+         View all
+        </a>
+       </div>
+      </div>
+      <div class="card-body p-0">
+       <div class="table-responsive">
+        <table class="table table-theme mb-0" id="featuredTable">
+         <thead>
+          <tr>
+           <th data-sort="title" role="button">
+            Title
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th data-sort="tribe" role="button">
+            Tribe
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th data-sort="category" role="button">
+            Category
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th data-sort="date" role="button">
+            Date
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th class="text-end" data-sort="length" role="button">
+            Length
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th class="text-center">
+            Actions
+           </th>
+          </tr>
+         </thead>
+         <tbody>
+          <!-- rows injected by JS -->
+         </tbody>
+        </table>
+       </div>
+      </div>
+      <div class="card-footer d-flex justify-content-between align-items-center">
+       <small class="text-muted" id="paginationInfo">
+        Showing 1–6 of 18
+       </small>
+       <nav aria-label="Featured stories pagination">
+        <ul class="pagination pagination-sm mb-0">
+         <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1">
+           Previous
+          </a>
+         </li>
+         <li class="page-item active">
+          <span class="page-link">
+           1
+          </span>
+         </li>
+         <li class="page-item">
+          <a class="page-link" href="#">
+           2
+          </a>
+         </li>
+         <li class="page-item">
+          <a class="page-link" href="#">
+           3
+          </a>
+         </li>
+         <li class="page-item">
+          <a class="page-link" href="#">
+           Next
+          </a>
+         </li>
+        </ul>
+       </nav>
+      </div>
+     </section>
+     <!-- Quick Links -->
+     <section class="container-max mb-4">
+      <div class="row g-3">
+       <div class="col-12 col-md-6">
+        <div class="app-card p-3 h-100 d-flex align-items-center justify-content-between">
+         <div>
+          <div class="widget-title mb-1">
+           Jump to Map
+          </div>
+          <div class="text-muted">
+           Explore stories geographically
+          </div>
+         </div>
+         <a class="btn btn-info" href="./map_page.html">
+          <i class="fa-solid fa-map me-2">
+          </i>
+          Open Map
+         </a>
+        </div>
+       </div>
+       <div class="col-12 col-md-6">
+        <div class="app-card p-3 h-100 d-flex align-items-center justify-content-between">
+         <div>
+          <div class="widget-title mb-1">
+           Try Search
+          </div>
+          <div class="text-muted">
+           Find by tribe, place, or category
+          </div>
+         </div>
+         <a class="btn btn-secondary" href="./search_results.html">
+          <i class="fa-solid fa-magnifying-glass me-2">
+          </i>
+          Search
+         </a>
+        </div>
+       </div>
+      </div>
+     </section>
+    </main>
+   </div>
+  </div>
+  <!-- Footer (Public Experience Footer) -->
+  <style>
+   .ts-footer { background:#faf7fb; border-top:1px solid #eee; color:#555; }
+    .ts-footer a { color: var(--ts-secondary); text-decoration:none; }
+    .ts-footer a:hover { text-decoration:underline; }
+    .ts-footer .shortcut { color:#333; }
+    .ts-footer .shortcut:hover { color: var(--ts-primary); }
+  </style>
+  <footer class="ts-footer py-3 mt-auto">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tribal-logo-3/44/44';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:22px"/>
+     <span class="small">
+      © 2025 Tribal Storyteller
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a class="shortcut" href="./map_page.html">
+      <i class="fa-solid fa-compass me-1">
+      </i>
+      Explore
+     </a>
+     <a class="shortcut" href="./search_results.html">
+      <i class="fa-solid fa-magnifying-glass me-1">
+      </i>
+      Search
+     </a>
+     <a class="small" href="#">
+      Terms
+     </a>
+     <a class="small" href="#">
+      Privacy
+     </a>
+     <a class="small" href="#">
+      Contact
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-light border-0 shadow" id="welcomeToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      <i class="fa-solid fa-circle-info text-primary me-2">
+      </i>
+      Tip: Use the sidebar to jump straight to the Map or browse Categories.
+     </div>
+     <button aria-label="Close" class="btn-close me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Bootstrap 5 Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <!-- Page JS -->
+  <script>
+   document.addEventListener('DOMContentLoaded', function() {
+    // Show welcome toast after a short delay
+    const toastEl = document.getElementById('welcomeToast');
+    if (toastEl) {
+        const toast = new bootstrap.Toast(toastEl, {
+            delay: 4000
+        });
+        setTimeout(() => toast.show(), 800);
+    }
+
+    // CTA SweetAlert2 flow before navigating
+    const cta = document.getElementById('ctaStartExploring');
+    if (cta) {
+        cta.addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: "Let's go!",
+                text: "Open the interactive map to start exploring stories.",
+                icon: 'success',
+                confirmButtonText: 'Open Map',
+                showCancelButton: true,
+                cancelButtonText: 'Not now',
+                confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue('--color-primary') || '#f08e1b'
+            }).then((res) => {
+                if (res.isConfirmed) {
+                    window.location.href = './map_page.html';
+                }
+            });
+        });
+    }
+
+    // Simulate loading, then render Chart.js
+    setTimeout(renderActivityChart, 800);
+
+    // Populate table with mock data
+    const data = [{
+        title: 'Song of the Monsoon',
+        tribe: 'Koya',
+        category: 'Songs',
+        date: '2025-08-01',
+        length: 3.5
+    }, {
+        title: 'Harvest Festival Tale',
+        tribe: 'Santal',
+        category: 'Festivals',
+        date: '2025-07-21',
+        length: 7.2
+    }, {
+        title: 'Legend of the Sacred Grove',
+        tribe: 'Gond',
+        category: 'Temple Legends',
+        date: '2025-06-14',
+        length: 5.0
+    }, {
+        title: 'River Spirit Story',
+        tribe: 'Bhil',
+        category: 'Folk Stories',
+        date: '2025-06-05',
+        length: 4.1
+    }, {
+        title: 'Drum of Unity',
+        tribe: 'Warli',
+        category: 'Songs',
+        date: '2025-05-28',
+        length: 2.8
+    }, {
+        title: 'Fire Ceremony Origins',
+        tribe: 'Toda',
+        category: 'Festivals',
+        date: '2025-05-12',
+        length: 6.0
+    }];
+    const tbody = document.querySelector('#featuredTable tbody');
+
+    function formatDate(iso) {
+        const d = new Date(iso);
+        return d.toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    }
+
+    function renderRows(rows) {
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.title}</td>
+            <td>${r.tribe}</td>
+            <td><span class="badge-soft ${r.category.includes('Song') ? 'info' : r.category.includes('Festival') ? 'warning' : r.category.includes('Legend') ? 'secondary' : 'primary'}">${r.category}</span></td>
+            <td>${formatDate(r.date)}</td>
+            <td class="text-end">${r.length.toFixed(1)} min</td>
+            <td class="text-center">
+              <div class="btn-group btn-group-sm" role="group">
+                <a href="./content_page.html" class="btn btn-light" title="View"><i class="fa-solid fa-eye"></i></a>
+                <button class="btn btn-light" title="Save" onclick="Swal.fire('Saved','Added to your list.','success')"><i class="fa-regular fa-bookmark"></i></button>
+              </div>
+            </td>
+          </tr>`).join('');
+    }
+    renderRows(data);
+
+    // Filter
+    const filterInput = document.getElementById('tableFilter');
+    filterInput.addEventListener('input', function() {
+        const q = this.value.toLowerCase();
+        const filtered = data.filter(r => (r.title + ' ' + r.tribe + ' ' + r.category).toLowerCase().includes(q));
+        renderRows(filtered);
+        document.getElementById('paginationInfo').textContent = `Showing ${filtered.length} of ${data.length}`;
+    });
+
+    // Sorting
+    let sortState = {
+        key: null,
+        dir: 1
+    };
+    document.querySelectorAll('#featuredTable thead th[role="button"]').forEach(th => {
+        th.addEventListener('click', () => {
+            const key = th.dataset.sort;
+            if (sortState.key === key) sortState.dir *= -1;
+            else {
+                sortState.key = key;
+                sortState.dir = 1;
+            }
+            const sorted = [...data].sort((a, b) => {
+                let va = a[key],
+                    vb = b[key];
+                if (key === 'date') {
+                    va = new Date(va).getTime();
+                    vb = new Date(vb).getTime();
+                }
+                if (va < vb) return -1 * sortState.dir;
+                if (va > vb) return 1 * sortState.dir;
+                return 0;
+            });
+            renderRows(sorted);
+        });
+    });
+});
+
+function renderActivityChart() {
+    const skel = document.getElementById('chartSkeleton');
+    const canvas = document.getElementById('activityChart');
+    if (skel && canvas) {
+        skel.classList.add('d-none');
+        canvas.classList.remove('d-none');
+        const ctx = canvas.getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                datasets: [{
+                    label: 'Uploads',
+                    data: [12, 19, 16, 22, 28, 33],
+                    borderColor: 'rgba(240, 142, 27, 1)',
+                    backgroundColor: 'rgba(240, 142, 27, 0.15)',
+                    tension: 0.25,
+                    fill: true,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    intersect: false
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0,0,0,0.06)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+        canvas.parentElement.style.height = '280px';
+    }
+}
+  </script>
+ </body>
+</html>

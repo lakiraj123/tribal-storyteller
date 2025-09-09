@@ -1,0 +1,52 @@
+/* home_page.css - Page specific styles for Home Page */
+/* Use Poppins as the brand typography on this page */
+body {
+    font-family: "Poppins", var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+    }
+/* Layout spacing so main content breathes next to the responsive sidebar */
+#mainContent {
+    min-height: 60vh
+    }
+/* Hero styles */
+.home-hero {
+    border: 1px solid var(--border-color)
+    }
+.home-hero .display-5 {
+    color: var(--text-strong)
+    }
+.home-hero .lead {
+    color: var(--text);
+    max-width: 60ch
+    }
+.hero-visual {
+    height: 100%;
+    min-height: 260px;
+    background: var(--surface-muted)
+    }
+.hero-visual img {
+    object-fit: cover
+    }
+/* Table tweaks */
+#featuredTable thead th {
+    user-select: none;
+    white-space: nowrap
+    }
+#featuredTable tbody td {
+    vertical-align: middle
+    }
+/* Make offcanvas sidebar and main content align well */
+@media (min-width: 768px) {
+    /* Ensure the offcanvas (static at md+) doesn't overlap and main content fills remaining width */
+    #publicSidebar {
+        height: calc(100vh - 57px - 56px)
+        }
+    /* subtract approx header+footer heights */
+    }
+/* Utility: object-fit cover with older Bootstrap */
+.object-fit-cover {
+    object-fit: cover
+    }
+/* Toast visual polish */
+.toast .toast-body {
+    color: var(--text)
+    }

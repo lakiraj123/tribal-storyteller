@@ -1,0 +1,61 @@
+/* search_results.css - Page-specific styles for Search Results */
+/* Typography: prefer Poppins on this page */
+body.page-search {
+    font-family: "Poppins", var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+    }
+/* Layout to accommodate the sidebar width on md+ */
+.with-sidebar {
+    padding: var(--space-3)
+    }
+@media (min-width: 768px) {
+    .with-sidebar {
+        margin-left: 280px
+        }
+    }
+/* Filter chips */
+.filter-chip {
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid transparent
+    }
+.filter-chip.active {
+    border-color: var(--color-primary)
+    }
+.filter-chip:hover {
+    filter: brightness(0.98)
+    }
+/* Result cards */
+.result-card {
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    cursor: pointer
+    }
+.result-card:hover {
+    transform: translatey(-2px);
+    box-shadow: var(--shadow-2)
+    }
+.result-card .card-img-top {
+    object-fit: cover;
+    height: 160px
+    }
+/* Skeleton card container */
+.card-skeleton {
+    overflow: hidden
+    }
+/* Summary text */
+#resultsSummary {
+    font-weight: 500
+    }
+/* Pagination buttons: ensure consistent height */
+.pagination .page-link {
+    min-width: 42px;
+    text-align: center
+    }
+/* Chart canvas responsive tweak */
+#categoryChart {
+    max-height: 240px
+    }
+/* Accessibility focus ring for interactive elements */
+.filter-chip:focus-visible, .result-card:focus-visible, #pagination .page-link:focus-visible {
+    box-shadow: var(--focus-ring);
+    outline: none
+    }

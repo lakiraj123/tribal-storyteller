@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Add New Content | Tribal Storyteller Admin
+  </title>
+  <!-- Brand Typography: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <!-- Site Theme -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page specific CSS -->
+  <link href="content_form.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- Component: Admin Experience Header -->
+  <style>
+   .ts-admin-navbar { background:#fff; border-bottom:1px solid #eee; }
+    .ts-admin-title { color: var(--ts-secondary); font-weight:600; }
+    .ts-admin-quick { background: var(--ts-primary); color:#222; border:none; }
+    .ts-admin-quick:hover { filter:brightness(0.95); }
+    .ts-admin-action { color:#444; }
+    .ts-admin-action:hover { color: var(--ts-secondary); }
+  </style>
+  <header class="ts-admin-navbar sticky-top">
+   <nav class="navbar navbar-expand-lg px-2 px-md-3">
+    <div class="container-fluid">
+     <div class="d-flex align-items-center">
+      <button aria-controls="adminSidebar" class="btn me-2 d-lg-none" data-bs-target="#adminSidebar" data-bs-toggle="offcanvas" type="button">
+       <i class="fa-solid fa-bars">
+       </i>
+      </button>
+      <a class="navbar-brand d-flex align-items-center" href="./admin_dashboard.html">
+       <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tribal-admin-logo/32/32'" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:32px"/>
+       <span class="ts-admin-title">
+        Tribal Storyteller Admin
+       </span>
+      </a>
+     </div>
+     <div class="d-none d-md-flex flex-grow-1 px-3">
+      <form action="./admin_content_list.html" class="w-100" method="GET" role="search">
+       <div class="input-group">
+        <input aria-label="Search" class="form-control" name="q" placeholder="Search content by title or tribe..." type="search"/>
+        <button class="btn btn-outline-secondary" type="submit">
+         <i class="fa-solid fa-magnifying-glass">
+         </i>
+        </button>
+       </div>
+      </form>
+     </div>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2">
+       <a class="btn ts-admin-quick btn-sm" href="./content_form.html">
+        <i class="fa-solid fa-plus me-1">
+        </i>
+        Add New
+       </a>
+      </li>
+      <li class="nav-item me-2">
+       <a class="ts-admin-action nav-link" href="./admin_dashboard.html#notifications" title="Notifications">
+        <i class="fa-solid fa-bell">
+        </i>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" role="button">
+        <i class="fa-solid fa-user-shield fa-lg me-1">
+        </i>
+        <span>
+         Admin
+        </span>
+       </a>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./admin_dashboard.html#profile">
+          Profile
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./admin_dashboard.html#settings">
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./admin_login.html">
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </nav>
+  </header>
+  <!-- Component: Admin Experience Sidebar -->
+  <style>
+   :root { --ts-primary:#f08e1b; --ts-secondary:#9a296a; }
+    #adminSidebar.offcanvas, #adminSidebar .offcanvas-body { background-color: var(--ts-secondary); color:#fff; }
+    #adminSidebar .brand-area { background: rgba(0,0,0,0.1); }
+    #adminSidebar .nav-link { color:#ffffffcc; border-radius:.5rem; padding:.5rem .75rem; }
+    #adminSidebar .nav-link:hover { color:#fff; background: rgba(255,255,255,0.12); }
+    #adminSidebar .nav-link.active { color:#1b0a11; background:#fff; }
+    #adminSidebar .submenu .nav-link { padding-left:1.75rem; }
+    #adminSidebar .badge-pill { background:#fff; color:#000; border-radius:10rem; }
+  </style>
+  <div class="offcanvas offcanvas-start offcanvas-md show border-0" data-bs-backdrop="false" data-bs-scroll="true" id="adminSidebar" style="width:280px;" tabindex="-1">
+   <div class="offcanvas-header brand-area align-items-center">
+    <a class="d-flex align-items-center text-decoration-none" href="./admin_dashboard.html">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tribal-admin-logo/36/36'" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:36px"/>
+     <span class="fw-semibold text-white">
+      Admin Panel
+     </span>
+    </a>
+    <button aria-label="Close" class="btn btn-sm btn-light d-md-none" data-bs-dismiss="offcanvas" type="button">
+     <i class="fa-solid fa-xmark">
+     </i>
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column">
+    <div class="d-flex align-items-center mb-3">
+     <i class="fa-solid fa-user-shield fa-2xl me-2">
+     </i>
+     <div>
+      <div class="fw-semibold">
+       Admin User
+      </div>
+      <small class="text-white-50">
+       Content Administrator
+      </small>
+     </div>
+    </div>
+    <nav>
+     <ul class="nav nav-pills flex-column gap-1">
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_dashboard.html">
+        <i class="fa-solid fa-gauge me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-controls="adminContentLibCollapse" aria-expanded="true" class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#adminContentLibCollapse" role="button">
+        <span>
+         <i class="fa-solid fa-table me-2">
+         </i>
+         Content Library
+        </span>
+        <i class="fa-solid fa-chevron-down small">
+        </i>
+       </a>
+       <div class="collapse show submenu" id="adminContentLibCollapse">
+        <ul class="nav flex-column ms-1 mt-1">
+         <li>
+          <a class="nav-link" href="./admin_content_list.html">
+           <i class="fa-solid fa-list-check me-2">
+           </i>
+           All Content
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=pending_review">
+           <i class="fa-solid fa-clock-rotate-left me-2">
+           </i>
+           Pending Review
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=published">
+           <i class="fa-solid fa-check me-2">
+           </i>
+           Published
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=rejected">
+           <i class="fa-solid fa-xmark me-2">
+           </i>
+           Rejected
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=draft">
+           <i class="fa-solid fa-pen-to-square me-2">
+           </i>
+           Drafts
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link active" href="./content_form.html">
+        <i class="fa-solid fa-plus me-2">
+        </i>
+        Add New Content
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./content_review_page.html">
+        <i class="fa-solid fa-list-check me-2">
+        </i>
+        Review Queue
+       </a>
+      </li>
+      <li class="nav-item mt-2">
+       <a class="nav-link" href="./admin_dashboard.html#settings">
+        <i class="fa-solid fa-gear me-2">
+        </i>
+        Settings
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_dashboard.html#help">
+        <i class="fa-solid fa-circle-question me-2">
+        </i>
+        Help
+       </a>
+      </li>
+     </ul>
+    </nav>
+    <div class="mt-auto pt-2">
+     <a class="btn btn-light w-100" href="./content_form.html">
+      <i class="fa-solid fa-plus me-2">
+      </i>
+      Add Content
+     </a>
+    </div>
+   </div>
+  </div>
+  <main class="admin-content-wrapper" id="mainContent">
+   <div class="container-fluid py-3">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb mb-2">
+     <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item">
+       <a href="./admin_dashboard.html">
+        Admin
+       </a>
+      </li>
+      <li class="breadcrumb-item">
+       <a href="./admin_content_list.html">
+        Content
+       </a>
+      </li>
+      <li aria-current="page" class="breadcrumb-item active" id="crumbAction">
+       Add New
+      </li>
+     </ol>
+    </nav>
+    <!-- Page header -->
+    <div class="page-header">
+     <div class="d-flex align-items-center gap-2">
+      <h1 class="page-title mb-0" id="pageTitle">
+       <i class="fa-solid fa-feather-pointed me-2 text-primary">
+       </i>
+       Add New Content
+      </h1>
+      <span class="badge-soft info d-none" id="editBadge">
+       <i class="fa-solid fa-pen me-1">
+       </i>
+       Edit Mode
+      </span>
+     </div>
+     <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-light" id="saveDraftBtn">
+       <i class="fa-regular fa-floppy-disk me-1">
+       </i>
+       Save Draft
+      </button>
+     </div>
+    </div>
+    <!-- Feedback area -->
+    <div aria-live="polite" class="mb-3" id="feedbackArea">
+    </div>
+    <!-- Content Management Form -->
+    <div class="card app-card form-card mx-auto">
+     <div class="card-header">
+      <div class="title">
+       Content Details
+      </div>
+      <div class="text-muted small" id="autosaveStatus">
+       <i class="fa-regular fa-clock me-1">
+       </i>
+       Last saved: not yet
+      </div>
+     </div>
+     <div class="card-body">
+      <form id="contentForm" novalidate="">
+       <!-- Title Input -->
+       <div class="mb-3">
+        <label class="form-label" data-bs-title="Max 200 characters" data-bs-toggle="tooltip" for="titleInput">
+         Title
+         <span class="text-danger">
+          *
+         </span>
+        </label>
+        <input class="form-control" id="titleInput" maxlength="200" placeholder="Enter content title" required="" type="text"/>
+        <div class="d-flex justify-content-between mt-1">
+         <small class="text-muted">
+          Provide a clear, concise title.
+         </small>
+         <small class="text-muted" id="titleCounter">
+          0 / 200
+         </small>
+        </div>
+        <div class="invalid-feedback">
+         Title is required (max 200 characters).
+        </div>
+       </div>
+       <!-- Text Area Input -->
+       <div class="mb-3">
+        <label class="form-label" data-bs-title="Paste or type the full story, song, or legend" data-bs-toggle="tooltip" for="contentText">
+         Content
+         <span class="text-danger">
+          *
+         </span>
+        </label>
+        <textarea class="form-control" id="contentText" placeholder="Paste or type the full story, song, or legend here..." required="" rows="18"></textarea>
+        <div class="d-flex justify-content-between mt-1">
+         <small class="text-muted">
+          Minimum a few sentences for better AI processing.
+         </small>
+         <small class="text-muted" id="contentWordCount">
+          0 words
+         </small>
+        </div>
+        <div class="invalid-feedback">
+         Content is required.
+        </div>
+       </div>
+       <!-- Metadata Selector -->
+       <div class="row g-3">
+        <div class="col-md-4">
+         <label class="form-label" for="tribeSelect">
+          Tribe
+          <span class="text-danger">
+           *
+          </span>
+         </label>
+         <div class="position-relative">
+          <select class="form-select" disabled="" id="tribeSelect" required="">
+           <option selected="" value="">
+            Loading tribes...
+           </option>
+          </select>
+          <div class="position-absolute top-50 end-0 translate-middle-y pe-3 d-flex align-items-center" id="tribeLoading">
+           <div aria-hidden="true" class="spinner-border spinner-border-sm text-secondary" role="status">
+           </div>
+          </div>
+         </div>
+         <div class="invalid-feedback">
+          Please select a tribe.
+         </div>
+        </div>
+        <div class="col-md-4">
+         <label class="form-label" for="regionSelect">
+          Region
+          <span class="text-danger">
+           *
+          </span>
+         </label>
+         <select class="form-select" id="regionSelect" required="">
+          <option value="">
+           Select a region
+          </option>
+          <option>
+           Madhya Pradesh
+          </option>
+          <option>
+           Chhattisgarh
+          </option>
+          <option>
+           Maharashtra
+          </option>
+         </select>
+         <div class="invalid-feedback">
+          Please select a region.
+         </div>
+        </div>
+        <div class="col-md-4">
+         <label class="form-label" for="categorySelect">
+          Category
+          <span class="text-danger">
+           *
+          </span>
+         </label>
+         <select class="form-select" id="categorySelect" required="">
+          <option value="">
+           Select a category
+          </option>
+          <option>
+           Folk Stories
+          </option>
+          <option>
+           Songs
+          </option>
+          <option>
+           Festivals
+          </option>
+          <option>
+           Temple Legends
+          </option>
+         </select>
+         <div class="invalid-feedback">
+          Please select a category.
+         </div>
+        </div>
+       </div>
+       <!-- Actions -->
+       <div class="d-flex align-items-center gap-2 mt-4 submit-action-footer">
+        <button class="btn btn-primary submit-button" id="submitBtn" type="submit">
+         <i class="fa-solid fa-wand-magic-sparkles me-1">
+         </i>
+         <span id="submitBtnText">
+          Submit for AI Processing
+         </span>
+        </button>
+        <button class="btn btn-light back-button" id="cancelBtn" type="button">
+         <i class="fa-solid fa-arrow-left me-1">
+         </i>
+         Cancel
+        </button>
+        <div aria-hidden="true" class="spinner-border spinner-border-sm text-secondary ms-2 d-none" id="formSpinner" role="status">
+        </div>
+       </div>
+      </form>
+     </div>
+    </div>
+    <!-- Recent Drafts (helper section) -->
+    <div class="card app-card mt-4 mx-auto recent-drafts-card">
+     <div class="card-header">
+      <div class="title">
+       <i class="fa-regular fa-file-lines me-2 text-secondary">
+       </i>
+       Recent Drafts
+      </div>
+      <div class="d-flex align-items-center gap-2">
+       <input class="form-control form-control-sm" id="draftSearch" placeholder="Search drafts..." style="max-width: 220px;" type="text"/>
+       <select class="form-select form-select-sm" id="draftStatusFilter" style="max-width: 160px;">
+        <option value="all">
+         All
+        </option>
+        <option value="draft">
+         Draft
+        </option>
+        <option value="pending_review">
+         Pending Review
+        </option>
+       </select>
+      </div>
+     </div>
+     <div class="card-body p-0">
+      <div class="table-responsive">
+       <table class="table table-theme mb-0" id="draftsTable">
+        <thead>
+         <tr>
+          <th class="sortable" data-key="title">
+           Title
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th class="sortable" data-key="tribe">
+           Tribe
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th class="sortable" data-key="region">
+           Region
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th class="sortable" data-key="category">
+           Category
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th class="sortable" data-key="updatedAt">
+           Last Updated
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th>
+           Status
+          </th>
+          <th>
+           Actions
+          </th>
+         </tr>
+        </thead>
+        <tbody id="draftsTbody">
+         <!-- Rows injected by JS -->
+        </tbody>
+       </table>
+      </div>
+     </div>
+     <div class="card-footer d-flex align-items-center justify-content-between">
+      <small class="text-muted" id="draftsInfo">
+       Showing 0 to 0 of 0 entries
+      </small>
+      <nav>
+       <ul class="pagination pagination-sm mb-0" id="draftsPagination">
+        <!-- Pagination buttons injected by JS -->
+       </ul>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Component: Admin Experience Footer -->
+  <style>
+   .ts-admin-footer { background:#faf7fb; border-top:1px solid #eee; color:#555; }
+    .ts-admin-footer a { color: var(--ts-secondary); text-decoration:none; }
+    .ts-admin-footer a:hover { text-decoration:underline; }
+  </style>
+  <footer class="ts-admin-footer py-3 mt-auto">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tribal-admin-logo/20/20'" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px"/>
+     <span class="small">
+      Tribal Storyteller Admin
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-secondary" href="./content_form.html">
+      <i class="fa-solid fa-plus me-1">
+      </i>
+      Add Content
+     </a>
+     <a class="btn btn-sm btn-outline-secondary" href="./content_review_page.html">
+      <i class="fa-solid fa-list-check me-1">
+      </i>
+      Review Queue
+     </a>
+     <a class="small ms-2" href="./home_page.html">
+      Terms
+     </a>
+     <a class="small ms-2" href="./home_page.html">
+      Privacy
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1060">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-light border-0" id="liveToast" role="status">
+    <div class="d-flex">
+     <div class="toast-body" id="toastBody">
+      Saved draft
+     </div>
+     <button aria-label="Close" class="btn-close me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <script>
+   // --- Utilities ---
+const qs = (sel, ctx = document) => ctx.querySelector(sel);
+const qsa = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+const MOCK_TRIBES = [{
+    id: 'gond',
+    name: 'Gond'
+}, {
+    id: 'baiga',
+    name: 'Baiga'
+}, {
+    id: 'kol',
+    name: 'Kol'
+}, {
+    id: 'korku',
+    name: 'Korku'
+}, {
+    id: 'bhil',
+    name: 'Bhil'
+}, ];
+
+const DRAFTS = [{
+    id: 101,
+    title: 'The River Spirit of Narmada',
+    tribe: 'Gond',
+    region: 'Madhya Pradesh',
+    category: 'Folk Stories',
+    updatedAt: '2025-01-18T14:22:00Z',
+    status: 'draft'
+}, {
+    id: 102,
+    title: 'Harvest Festival Chant',
+    tribe: 'Baiga',
+    region: 'Chhattisgarh',
+    category: 'Songs',
+    updatedAt: '2025-01-17T10:05:00Z',
+    status: 'pending_review'
+}, {
+    id: 103,
+    title: 'Temple Legend of Mahadev',
+    tribe: 'Bhil',
+    region: 'Maharashtra',
+    category: 'Temple Legends',
+    updatedAt: '2025-01-12T08:10:00Z',
+    status: 'draft'
+}, {
+    id: 104,
+    title: 'Song of the Monsoon',
+    tribe: 'Korku',
+    region: 'Madhya Pradesh',
+    category: 'Songs',
+    updatedAt: '2025-01-11T16:45:00Z',
+    status: 'draft'
+}, {
+    id: 105,
+    title: 'Festival of Lights (Local Variant)',
+    tribe: 'Kol',
+    region: 'Chhattisgarh',
+    category: 'Festivals',
+    updatedAt: '2025-01-10T12:00:00Z',
+    status: 'pending_review'
+}, {
+    id: 106,
+    title: 'Guardian Tree Legend',
+    tribe: 'Gond',
+    region: 'Madhya Pradesh',
+    category: 'Folk Stories',
+    updatedAt: '2025-01-08T09:30:00Z',
+    status: 'draft'
+}, {
+    id: 107,
+    title: 'Forest Hunt Song',
+    tribe: 'Bhil',
+    region: 'Maharashtra',
+    category: 'Songs',
+    updatedAt: '2025-01-05T15:00:00Z',
+    status: 'draft'
+}, ];
+
+let isEditMode = false;
+let isLoading = false;
+let isDirty = false;
+
+const formatDate = (iso) => {
+    const d = new Date(iso);
+    const opts = {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    };
+    return d.toLocaleString(undefined, opts).replace(',', '');
+};
+
+function setLoading(state) {
+    isLoading = state;
+    qs('#submitBtn').disabled = state;
+    qs('#formSpinner').classList.toggle('d-none', !state);
+}
+
+function showGlobalAlert(message, type = 'info') {
+    const el = document.createElement('div');
+    el.className = `alert alert-${type}`;
+    el.innerHTML = `<i class="fa-solid fa-circle-info me-1"></i>${message}`;
+    const area = qs('#feedbackArea');
+    area.innerHTML = '';
+    area.appendChild(el);
+    setTimeout(() => {
+        el.classList.add('fade');
+        el.classList.add('show');
+    }, 0);
+    setTimeout(() => {
+        if (area.contains(el)) area.removeChild(el);
+    }, 5000);
+}
+
+function updateTitleCounter() {
+    const len = qs('#titleInput').value.length;
+    qs('#titleCounter').textContent = `${len} / 200`;
+}
+
+function updateWordCount() {
+    const text = qs('#contentText').value.trim();
+    const words = text ? text.split(/\s+/).length : 0;
+    qs('#contentWordCount').textContent = `${words} word${words!==1?'s':''}`;
+}
+
+function setDirty() {
+    if (!isDirty) {
+        isDirty = true;
+    }
+}
+
+function populateTribes() {
+    // simulate API
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (Math.random() < 0.95) resolve(MOCK_TRIBES);
+            else reject(new Error('Failed to load tribes'));
+        }, 600);
+    });
+}
+
+function renderTribeOptions(list) {
+    const sel = qs('#tribeSelect');
+    sel.innerHTML = '<option value="">Select a tribe</option>' + list.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+    sel.disabled = false;
+    qs('#tribeLoading').classList.add('d-none');
+}
+
+function renderDraftsTable(data, page = 1, pageSize = 5, search = '', statusFilter = 'all', sortKey = 'updatedAt', sortDir = 'desc') {
+    // filter
+    let rows = data.filter(r =>
+        (statusFilter === 'all' || r.status === statusFilter) &&
+        (search === '' || r.title.toLowerCase().includes(search.toLowerCase()) || r.tribe.toLowerCase().includes(search.toLowerCase()))
+    );
+    // sort
+    rows.sort((a, b) => {
+        const va = a[sortKey];
+        const vb = b[sortKey];
+        if (sortKey === 'updatedAt') return sortDir === 'asc' ? new Date(va) - new Date(vb) : new Date(vb) - new Date(va);
+        if (typeof va === 'string') return sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+        return sortDir === 'asc' ? va - vb : vb - va;
+    });
+    // paginate
+    const total = rows.length;
+    const pages = Math.max(1, Math.ceil(total / pageSize));
+    const clampedPage = Math.min(Math.max(1, page), pages);
+    const start = (clampedPage - 1) * pageSize;
+    const pageRows = rows.slice(start, start + pageSize);
+
+    const tbody = qs('#draftsTbody');
+    tbody.innerHTML = pageRows.map(r => `
+        <tr>
+          <td>${r.title}</td>
+          <td>${r.tribe}</td>
+          <td>${r.region}</td>
+          <td>${r.category}</td>
+          <td>${formatDate(r.updatedAt)}</td>
+          <td>
+            <span class="badge-soft ${r.status==='pending_review'?'warning':'secondary'} text-capitalize">${r.status.replace('_',' ')}</span>
+          </td>
+          <td>
+            <a class="btn btn-sm btn-outline-secondary" href="./content_form.html?contentId=${r.id}"><i class="fa-solid fa-pen-to-square me-1"></i>Edit</a>
+          </td>
+        </tr>
+      `).join('');
+
+    qs('#draftsInfo').textContent = `Showing ${total===0?0:start+1} to ${start+pageRows.length} of ${total} entries`;
+
+    const pag = qs('#draftsPagination');
+    pag.innerHTML = '';
+    const createPageItem = (label, p, disabled = false, active = false) => {
+        const li = document.createElement('li');
+        li.className = `page-item ${disabled?'disabled':''} ${active?'active':''}`;
+        const a = document.createElement('a');
+        a.className = 'page-link';
+        a.href = '#';
+        a.textContent = label;
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            state.page = p;
+            updateDrafts();
+        });
+        li.appendChild(a);
+        return li;
+    };
+    pag.appendChild(createPageItem('«', 1, clampedPage === 1));
+    pag.appendChild(createPageItem('‹', clampedPage - 1, clampedPage === 1));
+    for (let i = 1; i <= pages; i++) pag.appendChild(createPageItem(String(i), i, false, i === clampedPage));
+    pag.appendChild(createPageItem('›', clampedPage + 1, clampedPage === pages));
+    pag.appendChild(createPageItem('»', pages, clampedPage === pages));
+
+    // Update sort icons
+    qsa('#draftsTable thead th.sortable i').forEach(i => i.className = 'fa-solid fa-sort ms-1 text-muted');
+    const activeTh = qsa('#draftsTable thead th.sortable').find(th => th.dataset.key === sortKey);
+    if (activeTh) {
+        const icon = activeTh.querySelector('i');
+        icon.className = sortDir === 'asc' ? 'fa-solid fa-sort-up ms-1 text-primary' : 'fa-solid fa-sort-down ms-1 text-primary';
+    }
+
+    return {
+        rows,
+        pages,
+        page: clampedPage
+    };
+}
+
+const state = {
+    page: 1,
+    pageSize: 5,
+    search: '',
+    status: 'all',
+    sortKey: 'updatedAt',
+    sortDir: 'desc'
+};
+
+function updateDrafts() {
+    renderDraftsTable(DRAFTS, state.page, state.pageSize, state.search, state.status, state.sortKey, state.sortDir);
+}
+
+function loadFromLocalDraft() {
+    const saved = localStorage.getItem('ts_content_draft');
+    if (!saved) return false;
+    try {
+        const d = JSON.parse(saved);
+        if (d && !isEditMode) {
+            qs('#titleInput').value = d.title || '';
+            qs('#contentText').value = d.text || '';
+            // tribe may not be loaded yet; we store for after-load
+            window.__prefillDraft = d;
+            updateTitleCounter();
+            updateWordCount();
+            isDirty = true;
+            qs('#autosaveStatus').innerHTML = `<i class="fa-regular fa-clock me-1"></i>Draft restored`;
+            showToast('Restored local draft');
+            return true;
+        }
+    } catch (e) {}
+    return false;
+}
+
+function saveLocalDraft() {
+    const payload = {
+        title: qs('#titleInput').value.trim(),
+        text: qs('#contentText').value.trim(),
+        tribe: qs('#tribeSelect').value,
+        region: qs('#regionSelect').value,
+        category: qs('#categorySelect').value,
+        ts: Date.now()
+    };
+    localStorage.setItem('ts_content_draft', JSON.stringify(payload));
+    qs('#autosaveStatus').innerHTML = `<i class=\"fa-regular fa-clock me-1\"></i>Last saved: ${new Date(payload.ts).toLocaleTimeString()}`;
+    showToast('Draft saved');
+}
+
+function clearLocalDraft() {
+    localStorage.removeItem('ts_content_draft');
+}
+
+function showToast(msg) {
+    qs('#toastBody').textContent = msg;
+    const toast = bootstrap.Toast.getOrCreateInstance(qs('#liveToast'));
+    toast.show();
+}
+
+function applyEditPrefill(contentId) {
+    // Simulate fetch
+    const sample = {
+        title: 'Guardian Spirits of the Sal Forest',
+        text: 'Long ago, the elders spoke of spirits that guided hunters through the dense Sal forests...\nThis story has been passed across generations as a reminder of respect for nature.',
+        tribe: 'gond',
+        region: 'Madhya Pradesh',
+        category: 'Folk Stories'
+    };
+    qs('#titleInput').value = sample.title;
+    qs('#contentText').value = sample.text;
+    updateTitleCounter();
+    updateWordCount();
+    // set selects (tribe may not yet be loaded; defer if needed)
+    const setSelects = () => {
+        const tribeSel = qs('#tribeSelect');
+        if (!tribeSel.disabled) tribeSel.value = sample.tribe;
+        qs('#regionSelect').value = sample.region;
+        qs('#categorySelect').value = sample.category;
+    };
+    if (qs('#tribeSelect').disabled) {
+        window.__pendingSelectSet = sample;
+    } else setSelects();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Tooltips
+    qsa('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+
+    // Determine mode
+    const params = new URLSearchParams(window.location.search);
+    const contentId = params.get('contentId');
+    isEditMode = !!contentId;
+    if (isEditMode) {
+        qs('#pageTitle').innerHTML = '<i class="fa-solid fa-pen me-2 text-primary"></i>Edit Content';
+        qs('#crumbAction').textContent = 'Edit';
+        qs('#editBadge').classList.remove('d-none');
+        qs('#submitBtnText').textContent = 'Save Changes';
+        applyEditPrefill(contentId);
+    }
+
+    // Populate tribes
+    populateTribes().then(list => {
+        renderTribeOptions(list);
+        if (window.__prefillDraft && window.__prefillDraft.tribe) {
+            qs('#tribeSelect').value = window.__prefillDraft.tribe;
+        }
+        if (window.__pendingSelectSet) {
+            qs('#tribeSelect').value = window.__pendingSelectSet.tribe;
+        }
+    }).catch(err => {
+        qs('#tribeSelect').innerHTML = '<option value="">Failed to load tribes</option>';
+        showGlobalAlert('Could not load tribes. Please retry later.', 'danger');
+    }).finally(() => {
+        qs('#tribeLoading').classList.add('d-none');
+    });
+
+    // Counters
+    updateTitleCounter();
+    updateWordCount();
+    ['input', 'change'].forEach(evt => {
+        qs('#titleInput').addEventListener(evt, () => {
+            updateTitleCounter();
+            setDirty();
+        });
+        qs('#contentText').addEventListener(evt, () => {
+            updateWordCount();
+            setDirty();
+        });
+        qs('#regionSelect').addEventListener(evt, setDirty);
+        qs('#categorySelect').addEventListener(evt, setDirty);
+        qs('#tribeSelect').addEventListener(evt, setDirty);
+    });
+
+    // Auto-save draft every 20s if dirty
+    setInterval(() => {
+        if (isDirty) {
+            saveLocalDraft();
+            isDirty = false;
+        }
+    }, 20000);
+    // Immediate restore if any
+    loadFromLocalDraft();
+
+    // Save draft button
+    qs('#saveDraftBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        saveLocalDraft();
+    });
+
+    // Form submission
+    qs('#contentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        // Validate
+        const title = qs('#titleInput').value.trim();
+        const text = qs('#contentText').value.trim();
+        const tribe = qs('#tribeSelect').value;
+        const region = qs('#regionSelect').value;
+        const category = qs('#categorySelect').value;
+
+        let hasError = false;
+        const setFieldState = (sel, valid) => {
+            const el = qs(sel);
+            if (!valid) {
+                el.classList.add('is-invalid');
+                hasError = true;
+            } else {
+                el.classList.remove('is-invalid');
+            }
+        };
+        setFieldState('#titleInput', title.length > 0 && title.length <= 200);
+        setFieldState('#contentText', text.length > 0);
+        setFieldState('#tribeSelect', !!tribe);
+        setFieldState('#regionSelect', !!region);
+        setFieldState('#categorySelect', !!category);
+        if (hasError) {
+            showGlobalAlert('Please correct the highlighted fields before submitting.', 'warning');
+            return;
+        }
+
+        // Submit simulation
+        setLoading(true);
+        try {
+            await new Promise(res => setTimeout(res, 1200));
+            await Swal.fire({
+                icon: 'success',
+                title: isEditMode ? 'Changes saved' : 'Submitted for AI processing',
+                text: isEditMode ? 'Your content changes have been saved.' : 'Your content has been queued for AI processing.',
+                confirmButtonText: 'Continue',
+                confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue('--color-primary') || '#f08e1b'
+            });
+            clearLocalDraft();
+            window.location.href = './admin_content_list.html';
+        } catch (err) {
+            showGlobalAlert('Submission failed. Please retry.', 'danger');
+        } finally {
+            setLoading(false);
+        }
+    });
+
+    // Cancel handler with confirm if dirty
+    qs('#cancelBtn').addEventListener('click', async () => {
+        if (isDirty || qs('#titleInput').value || qs('#contentText').value) {
+            const res = await Swal.fire({
+                icon: 'question',
+                title: 'Discard changes?',
+                text: 'Your unsaved changes will be lost.',
+                showCancelButton: true,
+                confirmButtonText: 'Discard',
+                cancelButtonText: 'Stay',
+                confirmButtonColor: '#dc3545'
+            });
+            if (!res.isConfirmed) return;
+        }
+        window.location.href = './admin_content_list.html';
+    });
+
+    // Warn on unload
+    window.addEventListener('beforeunload', (e) => {
+        if (isDirty) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+
+    // Drafts table interactions
+    updateDrafts();
+    qs('#draftSearch').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        state.page = 1;
+        updateDrafts();
+    });
+    qs('#draftStatusFilter').addEventListener('change', (e) => {
+        state.status = e.target.value;
+        state.page = 1;
+        updateDrafts();
+    });
+    qsa('#draftsTable thead th.sortable').forEach(th => th.addEventListener('click', () => {
+        const key = th.dataset.key;
+        if (state.sortKey === key) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        else {
+            state.sortKey = key;
+            state.sortDir = 'asc';
+        }
+        updateDrafts();
+    }));
+});
+  </script>
+ </body>
+</html>

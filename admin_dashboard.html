@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Admin Dashboard • Tribal Storyteller
+  </title>
+  <!-- Poppins Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-Sl1F3x7qf6kQ25Hn2oYFIRmH1Z2vENt7qv9X2t0m7v68ZNdYgEXFQhV54m7HfG3n8b8x8q4V4cN8l1jJmH3rNw==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- Global Theme Styles -->
+   <link href="style.css" rel="stylesheet">
+    <!-- Page-specific CSS -->
+    <link href="admin_dashboard.css" rel="stylesheet"/>
+   </link>
+  </link>
+ </head>
+ <body class="bg-light">
+  <!-- Sidebar: Admin Experience Sidebar (kept for admin pages only) -->
+  <style>
+   :root { --ts-primary:#f08e1b; --ts-secondary:#9a296a; }
+    #adminSidebar.offcanvas, #adminSidebar .offcanvas-body { background-color: var(--ts-secondary); color:#fff; }
+    #adminSidebar .brand-area { background: rgba(0,0,0,0.1); }
+    #adminSidebar .nav-link { color:#ffffffcc; border-radius:.5rem; padding:.5rem .75rem; }
+    #adminSidebar .nav-link:hover { color:#fff; background: rgba(255,255,255,0.12); }
+    #adminSidebar .nav-link.active { color:#1b0a11; background:#fff; }
+    #adminSidebar .submenu .nav-link { padding-left:1.75rem; }
+    #adminSidebar .badge-pill { background:#fff; color:#000; border-radius:10rem; }
+  </style>
+  <div class="offcanvas offcanvas-start offcanvas-md show border-0" data-bs-backdrop="false" data-bs-scroll="true" id="adminSidebar" style="width:280px;" tabindex="-1">
+   <div class="offcanvas-header brand-area align-items-center">
+    <a class="d-flex align-items-center text-decoration-none" href="./admin_dashboard.html">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tribal-admin-logo/80/36';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:36px"/>
+     <span class="fw-semibold text-white">
+      Admin Panel
+     </span>
+    </a>
+    <button aria-label="Close" class="btn btn-sm btn-light d-md-none" data-bs-dismiss="offcanvas" type="button">
+     <i class="fa-solid fa-xmark">
+     </i>
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column">
+    <div class="d-flex align-items-center mb-3">
+     <i class="fa-solid fa-user-shield fa-2xl me-2">
+     </i>
+     <div>
+      <div class="fw-semibold">
+       Admin User
+      </div>
+      <small class="text-white-50">
+       Content Administrator
+      </small>
+     </div>
+    </div>
+    <nav>
+     <ul class="nav nav-pills flex-column gap-1">
+      <li class="nav-item">
+       <a class="nav-link active" href="./admin_dashboard.html">
+        <i class="fa-solid fa-gauge me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-controls="adminContentLibCollapse" aria-expanded="true" class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#adminContentLibCollapse" role="button">
+        <span>
+         <i class="fa-solid fa-table me-2">
+         </i>
+         Content Library
+        </span>
+        <i class="fa-solid fa-chevron-down small">
+        </i>
+       </a>
+       <div class="collapse show submenu" id="adminContentLibCollapse">
+        <ul class="nav flex-column ms-1 mt-1">
+         <li>
+          <a class="nav-link" href="./admin_content_list.html">
+           <i class="fa-solid fa-list-check me-2">
+           </i>
+           All Content
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=pending_review">
+           <i class="fa-solid fa-clock-rotate-left me-2">
+           </i>
+           Pending Review
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=published">
+           <i class="fa-solid fa-check me-2">
+           </i>
+           Published
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=rejected">
+           <i class="fa-solid fa-xmark me-2">
+           </i>
+           Rejected
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=draft">
+           <i class="fa-solid fa-pen-to-square me-2">
+           </i>
+           Drafts
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./content_form.html">
+        <i class="fa-solid fa-plus me-2">
+        </i>
+        Add New Content
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_content_list.html?status=pending_review">
+        <i class="fa-solid fa-list-check me-2">
+        </i>
+        Review Queue
+       </a>
+      </li>
+      <li class="nav-item mt-2">
+       <a class="nav-link" href="./admin_dashboard.html#settings">
+        <i class="fa-solid fa-gear me-2">
+        </i>
+        Settings
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_dashboard.html#help">
+        <i class="fa-solid fa-circle-question me-2">
+        </i>
+        Help
+       </a>
+      </li>
+     </ul>
+    </nav>
+    <div class="mt-auto pt-2">
+     <a class="btn btn-light w-100" href="./content_form.html">
+      <i class="fa-solid fa-plus me-2">
+      </i>
+      Add Content
+     </a>
+    </div>
+   </div>
+  </div>
+  <!-- Header: Admin Experience Header (persistent in admin pages) -->
+  <style>
+   .ts-admin-navbar { background:#fff; border-bottom:1px solid #eee; }
+    .ts-admin-title { color: var(--ts-secondary); font-weight:600; }
+    .ts-admin-quick { background: var(--ts-primary); color:#222; border:none; }
+    .ts-admin-quick:hover { filter:brightness(0.95); }
+    .ts-admin-action { color:#444; }
+    .ts-admin-action:hover { color: var(--ts-secondary); }
+  </style>
+  <header class="ts-admin-navbar sticky-top">
+   <nav class="navbar navbar-expand-lg px-2 px-md-3">
+    <div class="container-fluid">
+     <div class="d-flex align-items-center">
+      <button aria-controls="adminSidebar" class="btn me-2 d-lg-none" data-bs-target="#adminSidebar" data-bs-toggle="offcanvas" type="button">
+       <i class="fa-solid fa-bars">
+       </i>
+      </button>
+      <a class="navbar-brand d-flex align-items-center" href="./admin_dashboard.html">
+       <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tribal-logo/80/32';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:32px"/>
+       <span class="ts-admin-title">
+        Tribal Storyteller Admin
+       </span>
+      </a>
+     </div>
+     <div class="d-none d-md-flex flex-grow-1 px-3">
+      <form action="./admin_content_list.html" class="w-100" method="GET" role="search">
+       <div class="input-group">
+        <input aria-label="Search" class="form-control" name="q" placeholder="Search content by title or tribe..." type="search"/>
+        <button class="btn btn-outline-secondary" type="submit">
+         <i class="fa-solid fa-magnifying-glass">
+         </i>
+        </button>
+       </div>
+      </form>
+     </div>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2">
+       <a class="btn ts-admin-quick btn-sm" href="./content_form.html">
+        <i class="fa-solid fa-plus me-1">
+        </i>
+        Add New
+       </a>
+      </li>
+      <li class="nav-item me-2">
+       <a class="ts-admin-action nav-link" href="./admin_dashboard.html#notifications" title="Notifications">
+        <i class="fa-solid fa-bell">
+        </i>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" role="button">
+        <i class="fa-solid fa-user-shield fa-lg me-1">
+        </i>
+        <span id="navAdminName">
+         Admin
+        </span>
+       </a>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./admin_dashboard.html#profile">
+          Profile
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./admin_dashboard.html#settings">
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="#" id="logoutLink">
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </nav>
+  </header>
+  <!-- Main Content Wrapper -->
+  <main class="admin-content" id="mainContent">
+   <div class="container-fluid py-3 py-md-4">
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb" class="breadcrumb">
+     <ol class="breadcrumb mb-2">
+      <li class="breadcrumb-item">
+       <a href="./home_page.html">
+        Home
+       </a>
+      </li>
+      <li aria-current="page" class="breadcrumb-item active">
+       Admin Dashboard
+      </li>
+     </ol>
+    </nav>
+    <!-- System Status Alert -->
+    <div class="alert alert-success d-flex align-items-center" role="alert">
+     <i class="fa-solid fa-circle-check me-2">
+     </i>
+     <div>
+      All systems operational. Review queue is up-to-date.
+     </div>
+    </div>
+    <!-- Page Header -->
+    <div class="page-header">
+     <h1 class="page-title">
+      Admin Dashboard
+     </h1>
+     <div class="d-flex align-items-center gap-2">
+      <div class="view-switcher d-none d-md-inline-flex">
+       <div class="option active">
+        <i class="fa-solid fa-chart-line me-1">
+        </i>
+        Overview
+       </div>
+       <div class="option">
+        <i class="fa-solid fa-table-list me-1">
+        </i>
+        Lists
+       </div>
+      </div>
+      <a class="btn btn-primary" href="./content_form.html">
+       <i class="fa-solid fa-plus me-2">
+       </i>
+       Add New Content
+      </a>
+     </div>
+    </div>
+    <!-- Dashboard Summary: metric cards -->
+    <div class="row g-3 g-md-4 mb-3" id="summaryRow">
+     <!-- Pending Review -->
+     <div class="col-12 col-sm-6 col-lg-3">
+      <a class="text-decoration-none" href="./admin_content_list.html?status=pending_review">
+       <div class="metric-card h-100 d-flex flex-column justify-content-between">
+        <div class="d-flex align-items-center justify-content-between">
+         <div class="metric-title text-uppercase">
+          Pending Review
+         </div>
+         <div class="display-6 text-warning">
+          <i class="fa-solid fa-clock-rotate-left">
+          </i>
+         </div>
+        </div>
+        <div class="metric-value" id="statPending">
+         <span class="skeleton">
+         </span>
+        </div>
+        <div class="d-flex align-items-center justify-content-between text-muted small">
+         <span>
+          View queue
+         </span>
+         <i class="fa-solid fa-arrow-right">
+         </i>
+        </div>
+       </div>
+      </a>
+     </div>
+     <!-- Published -->
+     <div class="col-12 col-sm-6 col-lg-3">
+      <a class="text-decoration-none" href="./admin_content_list.html?status=published">
+       <div class="metric-card h-100 d-flex flex-column justify-content-between">
+        <div class="d-flex align-items-center justify-content-between">
+         <div class="metric-title text-uppercase">
+          Published
+         </div>
+         <div class="display-6 text-success">
+          <i class="fa-solid fa-circle-check">
+          </i>
+         </div>
+        </div>
+        <div class="metric-value" id="statPublished">
+         <span class="skeleton">
+         </span>
+        </div>
+        <div class="d-flex align-items-center justify-content-between text-muted small">
+         <span>
+          See all
+         </span>
+         <i class="fa-solid fa-arrow-right">
+         </i>
+        </div>
+       </div>
+      </a>
+     </div>
+     <!-- Drafts -->
+     <div class="col-12 col-sm-6 col-lg-3">
+      <a class="text-decoration-none" href="./admin_content_list.html?status=draft">
+       <div class="metric-card h-100 d-flex flex-column justify-content-between">
+        <div class="d-flex align-items-center justify-content-between">
+         <div class="metric-title text-uppercase">
+          Drafts
+         </div>
+         <div class="display-6 text-info">
+          <i class="fa-solid fa-file-pen">
+          </i>
+         </div>
+        </div>
+        <div class="metric-value" id="statDrafts">
+         <span class="skeleton">
+         </span>
+        </div>
+        <div class="d-flex align-items-center justify-content-between text-muted small">
+         <span>
+          Continue editing
+         </span>
+         <i class="fa-solid fa-arrow-right">
+         </i>
+        </div>
+       </div>
+      </a>
+     </div>
+     <!-- Tribes -->
+     <div class="col-12 col-sm-6 col-lg-3">
+      <a class="text-decoration-none" href="./admin_content_list.html?group=tribe">
+       <div class="metric-card h-100 d-flex flex-column justify-content-between">
+        <div class="d-flex align-items-center justify-content-between">
+         <div class="metric-title text-uppercase">
+          Tribes Represented
+         </div>
+         <div class="display-6 text-secondary">
+          <i class="fa-solid fa-people-group">
+          </i>
+         </div>
+        </div>
+        <div class="metric-value" id="statTribes">
+         <span class="skeleton">
+         </span>
+        </div>
+        <div class="d-flex align-items-center justify-content-between text-muted small">
+         <span>
+          Explore
+         </span>
+         <i class="fa-solid fa-arrow-right">
+         </i>
+        </div>
+       </div>
+      </a>
+     </div>
+    </div>
+    <!-- Quick Actions -->
+    <section class="mb-4">
+     <div class="card">
+      <div class="card-header">
+       <div class="title">
+        Quick Actions
+       </div>
+       <div class="text-muted small">
+        Perform frequent tasks
+       </div>
+      </div>
+      <div class="card-body">
+       <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="./content_form.html">
+         <i class="fa-solid fa-plus me-2">
+         </i>
+         Add New Content
+        </a>
+        <a class="btn btn-info text-white" href="./admin_content_list.html?status=pending_review">
+         <i class="fa-solid fa-list-check me-2">
+         </i>
+         Go to Review Queue
+        </a>
+        <button class="btn btn-light" id="btnShowTips">
+         <i class="fa-solid fa-lightbulb me-2">
+         </i>
+         Show Curation Tips
+        </button>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- Charts Row -->
+    <section class="row g-3 g-md-4 mb-4">
+     <div class="col-12 col-lg-8">
+      <div class="card h-100">
+       <div class="card-header">
+        <div class="title">
+         Submissions Over Time
+        </div>
+        <div class="text-muted small">
+         Last 12 weeks
+        </div>
+       </div>
+       <div class="card-body">
+        <canvas height="112" id="submissionsTrend">
+        </canvas>
+       </div>
+      </div>
+     </div>
+     <div class="col-12 col-lg-4">
+      <div class="card h-100">
+       <div class="card-header">
+        <div class="title">
+         Content by Category
+        </div>
+        <div class="text-muted small">
+         Distribution
+        </div>
+       </div>
+       <div class="card-body d-flex align-items-center justify-content-center">
+        <canvas height="180" id="categoryPie">
+        </canvas>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- Review Queue Preview -->
+    <section class="mb-5">
+     <div class="card">
+      <div class="card-header d-flex align-items-center justify-content-between">
+       <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-inbox">
+        </i>
+        <div class="widget-title m-0">
+         Awaiting Your Review
+        </div>
+       </div>
+       <a class="btn btn-sm btn-outline-secondary" href="./admin_content_list.html?status=pending_review">
+        View All
+       </a>
+      </div>
+      <div class="card-body">
+       <!-- Filters -->
+       <div class="row g-2 align-items-end mb-3">
+        <div class="col-12 col-md-4">
+         <label class="form-label">
+          Search
+         </label>
+         <input class="form-control" id="queueSearch" placeholder="Search title, tribe..." type="text"/>
+        </div>
+        <div class="col-6 col-md-3">
+         <label class="form-label">
+          Category
+         </label>
+         <select class="form-select" id="queueCategory">
+          <option value="">
+           All
+          </option>
+          <option>
+           Story
+          </option>
+          <option>
+           Song
+          </option>
+          <option>
+           Legend
+          </option>
+          <option>
+           Ritual
+          </option>
+          <option>
+           Folklore
+          </option>
+         </select>
+        </div>
+        <div class="col-6 col-md-3">
+         <label class="form-label">
+          Submitted After
+         </label>
+         <input class="form-control" id="queueDate" type="date"/>
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+         <button class="btn btn-primary w-100" id="btnApplyFilters">
+          <i class="fa-solid fa-filter me-2">
+          </i>
+          Filter
+         </button>
+         <button class="btn btn-light w-100" id="btnClearFilters">
+          Clear
+         </button>
+        </div>
+       </div>
+       <!-- Loading / Error States -->
+       <div class="loading-state" id="queueLoading" style="display:none;">
+        <div class="skeleton w-100" style="height:16px;">
+        </div>
+        <div class="skeleton w-100 mt-2" style="height:16px;">
+        </div>
+        <div class="skeleton w-75 mt-2" style="height:16px;">
+        </div>
+       </div>
+       <div class="alert alert-danger d-none" id="queueError">
+        <i class="fa-solid fa-triangle-exclamation me-2">
+        </i>
+        Failed to load review queue.
+        <button class="btn btn-sm btn-light ms-2" id="retryQueue">
+         Retry
+        </button>
+       </div>
+       <!-- Table -->
+       <div class="table-responsive">
+        <table class="table table-theme align-middle" id="queueTable">
+         <thead>
+          <tr>
+           <th class="sortable" data-sort="title" role="button">
+            Title
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th>
+            Tribe
+           </th>
+           <th>
+            Category
+           </th>
+           <th class="sortable" data-sort="date" role="button">
+            Submitted
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th>
+            Status
+           </th>
+           <th class="text-end">
+            Actions
+           </th>
+          </tr>
+         </thead>
+         <tbody id="queueTbody">
+          <!-- rows inserted by JS -->
+         </tbody>
+        </table>
+       </div>
+       <!-- Pagination Info -->
+       <div class="d-flex align-items-center justify-content-between mt-3">
+        <div class="text-muted small" id="queuePaginationInfo">
+         Showing 0-0 of 0
+        </div>
+        <nav>
+         <ul class="pagination pagination-sm mb-0">
+          <li class="page-item">
+           <a class="page-link" href="#" id="prevPage">
+            Prev
+           </a>
+          </li>
+          <li class="page-item active">
+           <span class="page-link" id="currentPage">
+            1
+           </span>
+          </li>
+          <li class="page-item">
+           <a class="page-link" href="#" id="nextPage">
+            Next
+           </a>
+          </li>
+         </ul>
+        </nav>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </main>
+  <!-- Footer: Admin Experience Footer -->
+  <style>
+   .ts-admin-footer { background:#faf7fb; border-top:1px solid #eee; color:#555; }
+    .ts-admin-footer a { color: var(--ts-secondary); text-decoration:none; }
+    .ts-admin-footer a:hover { text-decoration:underline; }
+  </style>
+  <footer class="ts-admin-footer py-3 mt-auto">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tribal-footer/80/20';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px"/>
+     <span class="small">
+      Tribal Storyteller Admin
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-secondary" href="./content_form.html">
+      <i class="fa-solid fa-plus me-1">
+      </i>
+      Add Content
+     </a>
+     <a class="btn btn-sm btn-outline-secondary" href="./admin_content_list.html?status=pending_review">
+      <i class="fa-solid fa-list-check me-1">
+      </i>
+      Review Queue
+     </a>
+     <a class="small ms-2" href="./content_page.html">
+      Terms
+     </a>
+     <a class="small ms-2" href="./content_page.html">
+      Privacy
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast Container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: var(--z-toast);">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-dark border-0" id="actionToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      <i class="fa-solid fa-circle-info me-2">
+      </i>
+      Action completed.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <!-- Bootstrap 5 JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // Admin name from hypothetical session
+const ADMIN_NAME = 'Alex Johnson';
+document.getElementById('navAdminName').textContent = ADMIN_NAME;
+
+// SweetAlert2: Logout confirmation
+document.getElementById('logoutLink').addEventListener('click', function(e) {
+    e.preventDefault();
+    Swal.fire({
+        title: 'Logout?',
+        text: 'You will be returned to the admin login page.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Logout',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue('--color-error') || '#CD2026'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = './admin_login.html';
+        }
+    });
+});
+
+// Quick tips using SweetAlert2
+document.getElementById('btnShowTips').addEventListener('click', () => {
+    Swal.fire({
+        title: 'Curation Tips',
+        html: '<ul style="text-align:left">' +
+            '<li>Verify cultural context with tribe metadata.</li>' +
+            '<li>Ensure attribution and source accuracy.</li>' +
+            '<li>Prefer high-quality media with clear licensing.</li>' +
+            '<li>Use consistent tags for discoverability.</li>' +
+            '</ul>',
+        icon: 'info',
+        confirmButtonText: 'Got it'
+    });
+});
+
+// Mock stats loading
+const stats = {
+    pending: 12,
+    published: 328,
+    drafts: 47,
+    tribes: 86
+};
+setTimeout(() => {
+    document.getElementById('statPending').textContent = stats.pending.toLocaleString();
+    document.getElementById('statPublished').textContent = stats.published.toLocaleString();
+    document.getElementById('statDrafts').textContent = stats.drafts.toLocaleString();
+    document.getElementById('statTribes').textContent = stats.tribes.toLocaleString();
+}, 600);
+
+// Charts
+const cssVar = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const brand = {
+    primary: cssVar('--color-primary') || '#f08e1b',
+    secondary: cssVar('--color-secondary') || '#9a296a',
+    info: cssVar('--color-info') || '#0099D2',
+    success: cssVar('--color-success') || '#00774E',
+    warning: cssVar('--color-warning') || '#FFA500',
+    error: cssVar('--color-error') || '#CD2026',
+    text: cssVar('--text') || '#1c2430',
+    grid: cssVar('--border-color') || '#d3d3d4',
+    bg: cssVar('--surface-0') || '#fff'
+};
+
+// Submissions over time (line)
+const trendCtx = document.getElementById('submissionsTrend');
+const weeks = Array.from({
+    length: 12
+}, (_, i) => `W${i+1}`);
+const trendData = [6, 8, 7, 10, 12, 9, 15, 13, 18, 16, 22, 19];
+new Chart(trendCtx, {
+    type: 'line',
+    data: {
+        labels: weeks,
+        datasets: [{
+            label: 'Submissions',
+            data: trendData,
+            borderColor: brand.primary,
+            backgroundColor: 'rgba(240,142,27,0.15)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 3,
+            pointBackgroundColor: brand.primary
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                grid: {
+                    color: brand.grid
+                }
+            },
+            x: {
+                grid: {
+                    color: 'transparent'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            },
+            tooltip: {
+                enabled: true
+            }
+        }
+    }
+});
+
+// Category distribution (doughnut)
+const pieCtx = document.getElementById('categoryPie');
+const catLabels = ['Story', 'Song', 'Legend', 'Ritual', 'Folklore'];
+const catValues = [45, 20, 18, 10, 7];
+new Chart(pieCtx, {
+    type: 'doughnut',
+    data: {
+        labels: catLabels,
+        datasets: [{
+            data: catValues,
+            backgroundColor: [brand.secondary, brand.info, brand.success, brand.warning, brand.error],
+            borderColor: brand.bg
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Review Queue Mock Data
+const allItems = [{
+    id: 101,
+    title: 'The Dawn Chant',
+    tribe: 'Navajo',
+    category: 'Song',
+    date: '2025-01-11',
+    status: 'Pending'
+}, {
+    id: 102,
+    title: 'Legend of the White Buffalo',
+    tribe: 'Lakota',
+    category: 'Legend',
+    date: '2025-01-13',
+    status: 'Pending'
+}, {
+    id: 103,
+    title: 'Harvest Ritual of Gratitude',
+    tribe: 'Hopi',
+    category: 'Ritual',
+    date: '2025-01-09',
+    status: 'Pending'
+}, {
+    id: 104,
+    title: 'The Story of Sky Woman',
+    tribe: 'Haudenosaunee',
+    category: 'Story',
+    date: '2025-01-15',
+    status: 'Pending'
+}, {
+    id: 105,
+    title: 'Song of the Cedar',
+    tribe: 'Coast Salish',
+    category: 'Song',
+    date: '2025-01-12',
+    status: 'Pending'
+}, {
+    id: 106,
+    title: 'Coyote and the Fire',
+    tribe: 'Nez Perce',
+    category: 'Folklore',
+    date: '2025-01-10',
+    status: 'Pending'
+}, {
+    id: 107,
+    title: 'The Four Sacred Mountains',
+    tribe: 'Navajo',
+    category: 'Story',
+    date: '2025-01-08',
+    status: 'Pending'
+}, {
+    id: 108,
+    title: 'Eagle Dance Preparation',
+    tribe: 'Pueblo',
+    category: 'Ritual',
+    date: '2025-01-07',
+    status: 'Pending'
+}, {
+    id: 109,
+    title: 'The Salmon People',
+    tribe: 'Tlingit',
+    category: 'Legend',
+    date: '2025-01-05',
+    status: 'Pending'
+}, {
+    id: 110,
+    title: 'Song of the Winds',
+    tribe: 'Apache',
+    category: 'Song',
+    date: '2025-01-04',
+    status: 'Pending'
+}];
+
+let page = 1;
+const pageSize = 6;
+let currentSort = {
+    key: 'date',
+    dir: 'desc'
+};
+
+const tbody = document.getElementById('queueTbody');
+const infoEl = document.getElementById('queuePaginationInfo');
+const currentPageEl = document.getElementById('currentPage');
+
+function formatDate(iso) {
+    const d = new Date(iso + 'T12:00:00Z');
+    return d.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit'
+    });
+}
+
+function applyFilters(data) {
+    const q = document.getElementById('queueSearch').value.trim().toLowerCase();
+    const cat = document.getElementById('queueCategory').value;
+    const after = document.getElementById('queueDate').value;
+    return data.filter(item => {
+        const matchesQ = !q || (item.title.toLowerCase().includes(q) || item.tribe.toLowerCase().includes(q));
+        const matchesC = !cat || item.category === cat;
+        const matchesD = !after || item.date >= after;
+        return matchesQ && matchesC && matchesD;
+    });
+}
+
+function sortData(data) {
+    const {
+        key,
+        dir
+    } = currentSort;
+    return [...data].sort((a, b) => {
+        let va = a[key],
+            vb = b[key];
+        if (key === 'title') {
+            va = va.toLowerCase();
+            vb = vb.toLowerCase();
+        }
+        if (va < vb) return dir === 'asc' ? -1 : 1;
+        if (va > vb) return dir === 'asc' ? 1 : -1;
+        return 0;
+    });
+}
+
+function renderTable() {
+    const filtered = applyFilters(allItems);
+    const sorted = sortData(filtered);
+    const total = sorted.length;
+    const start = (page - 1) * pageSize;
+    const end = Math.min(start + pageSize, total);
+    const subset = sorted.slice(start, end);
+
+    tbody.innerHTML = subset.map(item => `
+        <tr>
+          <td>
+            <a href="./content_review_page.html?contentId=${item.id}" class="text-decoration-none">${item.title}</a>
+            <div class="text-muted small">ID: ${item.id}</div>
+          </td>
+          <td>${item.tribe}</td>
+          <td><span class="badge-soft info">${item.category}</span></td>
+          <td>${formatDate(item.date)}</td>
+          <td><span class="badge-soft warning"><span class="status-dot warning me-1"></span>${item.status}</span></td>
+          <td class="text-end">
+            <a href="./content_review_page.html?contentId=${item.id}" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-eye me-1"></i>Review</a>
+            <button class="btn btn-sm btn-light" data-id="${item.id}" onclick="quickAcknowledge(${item.id})"><i class="fa-solid fa-check me-1"></i>Ack</button>
+          </td>
+        </tr>
+      `).join('');
+
+    infoEl.textContent = total ? `Showing ${start+1}-${end} of ${total}` : 'No results';
+    currentPageEl.textContent = String(page);
+    document.getElementById('prevPage').parentElement.classList.toggle('disabled', page === 1);
+    document.getElementById('nextPage').parentElement.classList.toggle('disabled', end >= total);
+}
+
+// Loading simulation
+function loadQueue() {
+    document.getElementById('queueLoading').style.display = '';
+    document.getElementById('queueError').classList.add('d-none');
+    tbody.innerHTML = '';
+    setTimeout(() => {
+        document.getElementById('queueLoading').style.display = 'none';
+        renderTable();
+    }, 600);
+}
+
+document.getElementById('prevPage').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (page > 1) {
+        page--;
+        renderTable();
+    }
+});
+document.getElementById('nextPage').addEventListener('click', (e) => {
+    e.preventDefault();
+    page++;
+    renderTable();
+});
+document.getElementById('btnApplyFilters').addEventListener('click', () => {
+    page = 1;
+    renderTable();
+});
+document.getElementById('btnClearFilters').addEventListener('click', () => {
+    document.getElementById('queueSearch').value = '';
+    document.getElementById('queueCategory').value = '';
+    document.getElementById('queueDate').value = '';
+    page = 1;
+    renderTable();
+});
+document.getElementById('retryQueue').addEventListener('click', loadQueue);
+
+// Sorting
+document.querySelectorAll('th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (currentSort.key === key) {
+            currentSort.dir = currentSort.dir === 'asc' ? 'desc' : 'asc';
+        } else {
+            currentSort.key = key;
+            currentSort.dir = 'asc';
+        }
+        renderTable();
+    });
+});
+
+// Ack action -> toast
+window.quickAcknowledge = function(id) {
+    const toast = new bootstrap.Toast(document.getElementById('actionToast'));
+    document.querySelector('#actionToast .toast-body').innerHTML = `<i class="fa-solid fa-circle-info me-2"></i>Item ${id} acknowledged.`;
+    toast.show();
+}
+
+// Init
+loadQueue();
+  </script>
+ </body>
+</html>

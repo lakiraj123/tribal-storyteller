@@ -1,0 +1,52 @@
+/* admin_dashboard.css - Page specific styles for Admin Dashboard */
+/* Typography override to use Poppins per brand guidance */
+body {
+    font-family: "Poppins", var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+    }
+/* Layout: account for the persistent left sidebar width on md+ screens */
+@media (min-width: 768px) {
+    .admin-content {
+        margin-left: 280px
+        }
+    }
+/* Ensure footer spans full width and respects sidebar offset on md+ */
+@media (min-width: 768px) {
+    .ts-admin-footer {
+        margin-left: 280px
+        }
+    }
+/* Metric cards: subtle hover and icon sizing */
+.metric-card {
+    cursor: pointer
+    }
+.metric-card:hover {
+    transform: translatey(-1px);
+    box-shadow: var(--shadow-2)
+    }
+.metric-card .display-6 {
+    line-height: 1
+    }
+/* Charts: give min-heights for better responsiveness */
+#submissionsTrend {
+    min-height: 220px
+    }
+#categoryPie {
+    min-height: 220px
+    }
+/* Table: pointer on sortable headers */
+th.sortable {
+    user-select: none
+    }
+th.sortable:hover {
+    color: var(--color-primary)
+    }
+/* Filters spacing on small screens */
+@media (max-width: 575.98px) {
+    #queueDate {
+        margin-top: 0
+        }
+    }
+/* Toast elevation alignment with theme */
+.toast {
+    box-shadow: var(--shadow-2)
+    }

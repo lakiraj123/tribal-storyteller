@@ -1,0 +1,50 @@
+/* Admin Content List - Page Specific Styles */
+/* Use Poppins as primary font for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Layout shell to account for fixed sidebar on md+ */
+.admin-shell {
+    padding: var(--space-4)
+    }
+@media (min-width: 768px) {
+    .admin-shell {
+        padding: var(--space-6)
+        }
+    }
+@media (min-width: 768px) {
+    /* Sidebar width is 280px for this admin offcanvas */
+    .admin-shell {
+        margin-left: 280px
+        }
+    }
+/* Sortable table header cue */
+#contentTable thead th.sortable {
+    user-select: none
+    }
+#contentTable thead th.sortable i {
+    opacity: 0.5;
+    margin-left: 4px
+    }
+#contentTable thead th.sortable:hover i {
+    opacity: 0.9
+    }
+/* Ensure chart card fills height nicely */
+#statusChart {
+    max-height: 220px
+    }
+/* Small adjustments for badges in table */
+.badge-soft {
+    white-space: nowrap
+    }
+/* Feedback area spacing */
+#feedbackArea .alert {
+    margin-bottom: 0
+    }
+/* Improve offcanvas overlay behavior on mobile so main content not hidden */
+@media (max-width: 767.98px) {
+    /* no left margin when sidebar is offcanvas */
+    .admin-shell {
+        margin-left: 0
+        }
+    }

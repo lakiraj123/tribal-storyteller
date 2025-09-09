@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Search Results • Tribal Storyteller
+  </title>
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <!-- Theme CSS -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page CSS -->
+  <link href="search_results.css" rel="stylesheet"/>
+ </head>
+ <body class="page-search d-flex flex-column min-vh-100 view-grid">
+  <!-- Header (Public Experience Header) -->
+  <header class="ts-public-navbar sticky-top">
+   <nav class="navbar navbar-expand-lg px-2 px-md-3">
+    <div class="container-fluid">
+     <div class="d-flex align-items-center">
+      <button aria-controls="publicSidebar" class="btn me-2 d-md-none" data-bs-target="#publicSidebar" data-bs-toggle="offcanvas" type="button">
+       <i class="fa-solid fa-bars">
+       </i>
+      </button>
+      <a class="navbar-brand d-flex align-items-center" href="./home_page.html">
+       <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/68/68';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px"/>
+       <span class="ts-brand-title">
+        Tribal Storyteller
+       </span>
+      </a>
+     </div>
+     <div class="d-none d-md-flex flex-grow-1 px-3">
+      <form action="./search_results.html" class="w-100" id="headerSearchForm" method="GET" role="search">
+       <div class="input-group">
+        <input aria-label="Search" class="form-control ts-search-input" id="headerSearchInput" name="q" placeholder="Search by tribe name..." type="search"/>
+        <button class="btn btn-outline-secondary" type="submit">
+         <i class="fa-solid fa-magnifying-glass">
+         </i>
+        </button>
+       </div>
+      </form>
+     </div>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2 d-none d-md-block">
+       <a class="btn btn-sm btn-outline-secondary" href="./search_results.html?category=Folk%20Stories">
+        Folk Stories
+       </a>
+      </li>
+      <li class="nav-item position-relative me-2">
+       <a class="ts-action-btn nav-link position-relative" href="./authentication_page.html" title="Notifications">
+        <i class="fa-solid fa-bell">
+        </i>
+        <span class="ts-badge-dot">
+        </span>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" role="button">
+        <i class="fa-solid fa-circle-user fa-lg me-1">
+        </i>
+        <span>
+         Account
+        </span>
+       </a>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./authentication_page.html">
+          Login / Sign Up
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./admin_login.html">
+          Admin Login
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="#">
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </nav>
+  </header>
+  <!-- Sidebar (Public Experience Sidebar) - included on search_results page -->
+  <style>
+   :root { --ts-primary:#f08e1b; --ts-secondary:#9a296a; }
+    #publicSidebar.offcanvas, #publicSidebar .offcanvas-body { background-color: var(--ts-secondary); color:#fff; }
+    #publicSidebar .brand-area { background: rgba(0,0,0,0.1); }
+    #publicSidebar .nav-link { color:#ffffffcc; border-radius:.5rem; padding:.5rem .75rem; }
+    #publicSidebar .nav-link:hover { color:#fff; background: rgba(255,255,255,0.12); }
+    #publicSidebar .nav-link.active { color:#1b0a11; background:#fff; }
+    #publicSidebar .submenu .nav-link { padding-left:1.75rem; }
+    #publicSidebar .quick-action { background: var(--ts-primary); color:#222; border:none; }
+    #publicSidebar .quick-action:hover { filter: brightness(0.95); }
+  </style>
+  <div class="offcanvas offcanvas-start offcanvas-md show border-0" data-bs-backdrop="false" data-bs-scroll="true" id="publicSidebar" style="width:280px;" tabindex="-1">
+   <div class="offcanvas-header brand-area align-items-center">
+    <a class="d-flex align-items-center text-decoration-none" href="./home_page.html">
+     <img alt="Tribal Storyteller Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo2/72/72';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:36px;"/>
+     <span class="fw-semibold text-white">
+      Tribal Storyteller
+     </span>
+    </a>
+    <button aria-label="Close" class="btn btn-sm btn-light d-md-none" data-bs-dismiss="offcanvas" type="button">
+     <i class="fa-solid fa-xmark">
+     </i>
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column">
+    <div class="d-flex align-items-center mb-3">
+     <i class="fa-solid fa-circle-user fa-2xl me-2">
+     </i>
+     <div>
+      <div class="fw-semibold">
+       Guest/User
+      </div>
+      <small class="text-white-50">
+       Public Experience
+      </small>
+     </div>
+    </div>
+    <nav>
+     <ul class="nav nav-pills flex-column gap-1">
+      <li class="nav-item">
+       <a class="nav-link" href="./home_page.html">
+        <i class="fa-solid fa-house me-2">
+        </i>
+        Home
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./map_page.html">
+        <i class="fa-solid fa-map me-2">
+        </i>
+        Explore Map
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link active" href="./search_results.html">
+        <i class="fa-solid fa-magnifying-glass me-2">
+        </i>
+        Search
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-controls="publicCategoriesCollapse" aria-expanded="false" class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#publicCategoriesCollapse" role="button">
+        <span>
+         <i class="fa-solid fa-list me-2">
+         </i>
+         Categories
+        </span>
+        <i class="fa-solid fa-chevron-down small">
+        </i>
+       </a>
+       <div class="collapse submenu" id="publicCategoriesCollapse">
+        <ul class="nav flex-column ms-1 mt-1">
+         <li>
+          <a class="nav-link" href="./search_results.html?category=Folk%20Stories">
+           <i class="fa-solid fa-book-open me-2">
+           </i>
+           Folk Stories
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./search_results.html?category=Songs">
+           <i class="fa-solid fa-music me-2">
+           </i>
+           Songs
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./search_results.html?category=Festivals">
+           <i class="fa-solid fa-drum me-2">
+           </i>
+           Festivals
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./search_results.html?category=Temple%20Legends">
+           <i class="fa-solid fa-gopuram me-2">
+           </i>
+           Temple Legends
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+      <li class="nav-item mt-2">
+       <a class="nav-link" href="./search_results.html#help">
+        <i class="fa-solid fa-circle-question me-2">
+        </i>
+        Help
+       </a>
+      </li>
+     </ul>
+    </nav>
+    <div class="mt-auto">
+     <a class="btn quick-action w-100" href="./map_page.html">
+      <i class="fa-solid fa-compass me-2">
+      </i>
+      Start Exploring
+     </a>
+    </div>
+   </div>
+  </div>
+  <!-- Main Content -->
+  <main class="with-sidebar flex-grow-1">
+   <div class="container-fluid container-max py-3 py-lg-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb mb-2">
+     <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item">
+       <a href="./home_page.html">
+        Home
+       </a>
+      </li>
+      <li class="breadcrumb-item">
+       <a href="./search_results.html">
+        Search
+       </a>
+      </li>
+      <li aria-current="page" class="breadcrumb-item active">
+       Results
+      </li>
+     </ol>
+    </nav>
+    <!-- Page Header -->
+    <div class="page-header">
+     <div class="d-flex align-items-center gap-2">
+      <h1 class="page-title mb-0">
+       Search Results
+      </h1>
+      <span class="badge-soft info" id="activeFilterCount">
+       0 filters
+      </span>
+     </div>
+     <div class="view-switcher d-none d-md-inline-flex" id="viewSwitcher">
+      <div class="option active" data-view="grid">
+       <i class="fa-solid fa-grip">
+       </i>
+      </div>
+      <div class="option" data-view="table">
+       <i class="fa-solid fa-list">
+       </i>
+      </div>
+      <div class="option" data-view="tiles">
+       <i class="fa-solid fa-square">
+       </i>
+      </div>
+     </div>
+    </div>
+    <!-- System Feedback Area -->
+    <div class="alert alert-info d-none" id="systemFeedback" role="alert">
+     Updating results…
+    </div>
+    <!-- Search and Filters -->
+    <section class="card mb-3">
+     <div class="card-header">
+      <div class="title d-flex align-items-center gap-2">
+       <i class="fa-solid fa-magnifying-glass text-info">
+       </i>
+       <span class="widget-title">
+        Search and Filter
+       </span>
+      </div>
+      <div>
+       <button class="btn btn-sm btn-light" id="resetFiltersBtn">
+        <i class="fa-solid fa-rotate-left me-1">
+        </i>
+        Reset
+       </button>
+      </div>
+     </div>
+     <div class="card-body">
+      <form action="./search_results.html" class="search-form" id="searchForm" method="GET">
+       <div class="row g-2 align-items-stretch">
+        <div class="col-12 col-lg-6">
+         <div class="input-group">
+          <span class="input-group-text bg-white">
+           <i class="fa-solid fa-people-group">
+           </i>
+          </span>
+          <input aria-label="Search by tribe name" class="form-control" id="searchInput" name="q" placeholder="Search by tribe name..." type="text"/>
+          <button class="btn btn-info" id="searchBtn" type="submit">
+           <i class="fa-solid fa-magnifying-glass">
+           </i>
+           <span class="d-none d-sm-inline">
+            Search
+           </span>
+          </button>
+         </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+         <div class="d-flex align-items-center gap-2">
+          <label class="form-label mb-0" for="sortSelect">
+           Sort
+          </label>
+          <select class="form-select" id="sortSelect">
+           <option value="relevance">
+            Relevance
+           </option>
+           <option value="newest">
+            Newest
+           </option>
+           <option value="popular">
+            Most Popular
+           </option>
+          </select>
+         </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+         <div class="d-flex align-items-center gap-2">
+          <label class="form-label mb-0" for="itemsPerPage">
+           Per Page
+          </label>
+          <select class="form-select" id="itemsPerPage">
+           <option>
+            6
+           </option>
+           <option>
+            9
+           </option>
+           <option>
+            12
+           </option>
+          </select>
+         </div>
+        </div>
+       </div>
+      </form>
+      <div class="mt-3">
+       <div class="section-label mb-2">
+        Filter by Category
+       </div>
+       <div class="d-flex flex-wrap gap-2" id="categoryChips">
+        <!-- Chips populated by JS -->
+       </div>
+      </div>
+      <!-- Active tags -->
+      <div class="mt-3 d-flex flex-wrap gap-2" id="activeTags">
+       <!-- Active filter tags added here -->
+      </div>
+     </div>
+    </section>
+    <!-- Optional: Distribution Chart -->
+    <section class="card mb-3">
+     <div class="card-header">
+      <div class="title d-flex align-items-center gap-2">
+       <i class="fa-solid fa-chart-column text-primary">
+       </i>
+       <span class="widget-title">
+        Results by Category
+       </span>
+      </div>
+      <div class="text-muted small">
+       Interactive • Hover for details
+      </div>
+     </div>
+     <div class="card-body">
+      <canvas height="140" id="categoryChart">
+      </canvas>
+     </div>
+    </section>
+    <!-- Results Summary -->
+    <div class="d-flex align-items-center justify-content-between mb-2">
+     <div class="text-muted" id="resultsSummary">
+     </div>
+     <div class="d-none d-md-inline small text-muted" id="paginationInfo">
+     </div>
+    </div>
+    <!-- Results Grid -->
+    <section id="resultsSection">
+     <div class="card-grid" id="resultsGrid">
+      <!-- Cards populated by JS -->
+     </div>
+     <!-- Loading skeletons -->
+     <div class="grid auto-fit-lg mt-3 d-none" id="loadingState">
+      <div class="card card-skeleton">
+       <div class="skeleton" style="height:160px">
+       </div>
+       <div class="p-3">
+        <div class="skeleton mb-2">
+        </div>
+        <div class="skeleton" style="width:60%">
+        </div>
+       </div>
+      </div>
+      <div class="card card-skeleton">
+       <div class="skeleton" style="height:160px">
+       </div>
+       <div class="p-3">
+        <div class="skeleton mb-2">
+        </div>
+        <div class="skeleton" style="width:60%">
+        </div>
+       </div>
+      </div>
+      <div class="card card-skeleton">
+       <div class="skeleton" style="height:160px">
+       </div>
+       <div class="p-3">
+        <div class="skeleton mb-2">
+        </div>
+        <div class="skeleton" style="width:60%">
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="empty-state mt-3 d-none" id="emptyState">
+      <i class="fa-regular fa-face-surprise fa-2xl text-warning">
+      </i>
+      <div class="empty-state-text">
+       No results found for your query. Try adjusting your filters.
+      </div>
+      <button class="btn btn-primary" id="tryAgainBtn">
+       <i class="fa-solid fa-wand-magic-sparkles me-2">
+       </i>
+       Clear Filters
+      </button>
+     </div>
+    </section>
+    <!-- Pagination -->
+    <nav aria-label="Results pagination" class="mt-3">
+     <ul class="pagination" id="pagination">
+      <!-- Populated by JS -->
+     </ul>
+    </nav>
+    <!-- Help Anchor -->
+    <div class="mt-4" id="help">
+     <div class="alert alert-warning">
+      <div class="d-flex align-items-start gap-2">
+       <i class="fa-solid fa-circle-question mt-1">
+       </i>
+       <div>
+        <strong>
+         Tips:
+        </strong>
+        <ul class="mb-0 mt-1">
+         <li>
+          Search by tribe name (e.g., Gond, Warli, Santhal).
+         </li>
+         <li>
+          Use category chips to refine your results.
+         </li>
+         <li>
+          Click any card to view the full content details.
+         </li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer (Public Experience Footer) -->
+  <footer class="ts-footer py-3 mt-auto">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo3/44/44';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:22px"/>
+     <span class="small">
+      © 2025 Tribal Storyteller
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a class="shortcut" href="./map_page.html">
+      <i class="fa-solid fa-compass me-1">
+      </i>
+      Explore
+     </a>
+     <a class="shortcut" href="./search_results.html">
+      <i class="fa-solid fa-magnifying-glass me-1">
+      </i>
+      Search
+     </a>
+     <a class="small" href="./home_page.html#terms">
+      Terms
+     </a>
+     <a class="small" href="./home_page.html#privacy">
+      Privacy
+     </a>
+     <a class="small" href="./home_page.html#contact">
+      Contact
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Page State
+const categories = ['Folk Stories', 'Songs', 'Festivals', 'Temple Legends'];
+const mockResults = [{
+    id: 101,
+    title: 'The Origin of the Sacred Grove',
+    tribeName: 'Gond',
+    category: 'Folk Stories',
+    date: '2025-06-20',
+    popularity: 91,
+    img: 'https://picsum.photos/seed/gond1/480/320'
+}, {
+    id: 102,
+    title: 'Harvest Celebration Song',
+    tribeName: 'Santhal',
+    category: 'Songs',
+    date: '2025-06-18',
+    popularity: 77,
+    img: 'https://picsum.photos/seed/song1/480/320'
+}, {
+    id: 103,
+    title: 'Warli Night Dances',
+    tribeName: 'Warli',
+    category: 'Festivals',
+    date: '2025-05-29',
+    popularity: 83,
+    img: 'https://picsum.photos/seed/festival1/480/320'
+}, {
+    id: 104,
+    title: 'Legend of the River Guardian',
+    tribeName: 'Gond',
+    category: 'Temple Legends',
+    date: '2025-06-02',
+    popularity: 66,
+    img: 'https://picsum.photos/seed/legend1/480/320'
+}, {
+    id: 105,
+    title: 'Song of the Monsoon Winds',
+    tribeName: 'Baiga',
+    category: 'Songs',
+    date: '2025-04-22',
+    popularity: 58,
+    img: 'https://picsum.photos/seed/song2/480/320'
+}, {
+    id: 106,
+    title: 'The Bamboo Flute Maker',
+    tribeName: 'Garo',
+    category: 'Folk Stories',
+    date: '2025-06-10',
+    popularity: 72,
+    img: 'https://picsum.photos/seed/story2/480/320'
+}, {
+    id: 107,
+    title: 'Temple of the Golden Banyan',
+    tribeName: 'Warli',
+    category: 'Temple Legends',
+    date: '2025-05-11',
+    popularity: 49,
+    img: 'https://picsum.photos/seed/legend2/480/320'
+}, {
+    id: 108,
+    title: 'Seeds and Stars: A Planting Festival',
+    tribeName: 'Santhal',
+    category: 'Festivals',
+    date: '2025-06-01',
+    popularity: 64,
+    img: 'https://picsum.photos/seed/festival2/480/320'
+}, {
+    id: 109,
+    title: 'The Weaver\'s Promise',
+    tribeName: 'Gond',
+    category: 'Folk Stories',
+    date: '2025-05-14',
+    popularity: 70,
+    img: 'https://picsum.photos/seed/story3/480/320'
+}, ];
+
+// DOM Elements
+const searchInput = document.getElementById('searchInput');
+const headerSearchInput = document.getElementById('headerSearchInput');
+const searchForm = document.getElementById('searchForm');
+const headerSearchForm = document.getElementById('headerSearchForm');
+const categoryChips = document.getElementById('categoryChips');
+const activeTags = document.getElementById('activeTags');
+const resultsGrid = document.getElementById('resultsGrid');
+const resultsSummary = document.getElementById('resultsSummary');
+const pagination = document.getElementById('pagination');
+const paginationInfo = document.getElementById('paginationInfo');
+const itemsPerPageSelect = document.getElementById('itemsPerPage');
+const sortSelect = document.getElementById('sortSelect');
+const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+const loadingState = document.getElementById('loadingState');
+const emptyState = document.getElementById('emptyState');
+const tryAgainBtn = document.getElementById('tryAgainBtn');
+const systemFeedback = document.getElementById('systemFeedback');
+const activeFilterCount = document.getElementById('activeFilterCount');
+
+let chart;
+
+const state = {
+    currentSearchTerm: '',
+    selectedCategories: new Set(),
+    sortBy: 'relevance',
+    itemsPerPage: 6,
+    currentPage: 1,
+};
+
+// Helpers
+function getParams() {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q') || '';
+    const cat = params.getAll('category');
+    // also support single category param
+    const singleCat = params.get('category');
+    const selected = new Set(cat);
+    if (singleCat) selected.add(singleCat);
+    return {
+        q,
+        categories: Array.from(selected)
+    };
+}
+
+function setParams() {
+    const params = new URLSearchParams();
+    if (state.currentSearchTerm) params.set('q', state.currentSearchTerm);
+    if (state.selectedCategories.size > 0) {
+        // write multiple category params for clarity
+        Array.from(state.selectedCategories).forEach(c => params.append('category', c));
+    }
+    const url = `${location.pathname}?${params.toString()}`;
+    history.replaceState({}, '', url);
+}
+
+function renderChips() {
+    categoryChips.innerHTML = '';
+    categories.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-chip badge-soft ' + (state.selectedCategories.has(c) ? 'active' : '');
+        btn.textContent = c;
+        btn.addEventListener('click', () => {
+            if (state.selectedCategories.has(c)) {
+                state.selectedCategories.delete(c);
+            } else {
+                state.selectedCategories.add(c);
+            }
+            state.currentPage = 1;
+            searchAndRender();
+        });
+        categoryChips.appendChild(btn);
+    });
+}
+
+function renderActiveTags() {
+    activeTags.innerHTML = '';
+    const total = state.selectedCategories.size;
+    activeFilterCount.textContent = `${total} ${total === 1 ? 'filter' : 'filters'}`;
+    state.selectedCategories.forEach(c => {
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.innerHTML = `<i class="fa-solid fa-filter me-1"></i>${c}<i class="fa-solid fa-xmark remove" role="button" aria-label="Remove ${c}"></i>`;
+        tag.querySelector('.remove').addEventListener('click', () => {
+            state.selectedCategories.delete(c);
+            state.currentPage = 1;
+            searchAndRender();
+        });
+        activeTags.appendChild(tag);
+    });
+    if (state.currentSearchTerm) {
+        const termTag = document.createElement('span');
+        termTag.className = 'tag';
+        termTag.innerHTML = `<i class="fa-solid fa-magnifying-glass me-1"></i>${state.currentSearchTerm}<i class="fa-solid fa-xmark remove" role="button" aria-label="Clear search term"></i>`;
+        termTag.querySelector('.remove').addEventListener('click', () => {
+            state.currentSearchTerm = '';
+            searchInput.value = '';
+            headerSearchInput.value = '';
+            state.currentPage = 1;
+            searchAndRender();
+        });
+        activeTags.appendChild(termTag);
+    }
+}
+
+function filterAndSort(data) {
+    const q = state.currentSearchTerm.trim().toLowerCase();
+    let list = data.filter(item => {
+        const matchesQ = q ? (item.tribeName.toLowerCase().includes(q) || item.title.toLowerCase().includes(q)) : true;
+        const matchesCat = state.selectedCategories.size > 0 ? state.selectedCategories.has(item.category) : true;
+        return matchesQ && matchesCat;
+    });
+
+    if (state.sortBy === 'newest') {
+        list = list.sort((a, b) => new Date(b.date) - new Date(a.date));
+    } else if (state.sortBy === 'popular') {
+        list = list.sort((a, b) => b.popularity - a.popularity);
+    }
+    return list;
+}
+
+function paginate(list) {
+    const total = list.length;
+    const per = Number(state.itemsPerPage);
+    const pages = Math.max(1, Math.ceil(total / per));
+    const page = Math.min(state.currentPage, pages);
+    const start = (page - 1) * per;
+    const end = start + per;
+    return {
+        slice: list.slice(start, end),
+        total,
+        page,
+        pages,
+        start,
+        end: Math.min(end, total)
+    };
+}
+
+function renderResults(list, meta) {
+    resultsGrid.innerHTML = '';
+    list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card app-card result-card reveal-on-hover';
+        card.innerHTML = `
+          <img class="card-img-top" src="${item.img}" alt="${item.title}" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${item.id}/480/320?grayscale';">
+          <div class="card-body">
+            <h5 class="card-title mb-1">${item.title}</h5>
+            <div class="text-muted mb-2"><i class="fa-solid fa-users me-1"></i>${item.tribeName} Tribe <span class="mx-1">|</span> <i class="fa-solid fa-tag me-1"></i>${item.category}</div>
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="badge-soft primary"><i class="fa-regular fa-calendar me-1"></i>${new Date(item.date).toLocaleDateString()}</span>
+              <button class="btn btn-sm btn-primary reveal-target"><i class="fa-solid fa-arrow-right"></i> View</button>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', (e) => {
+            // Prevent double navigation when clicking button
+            if (e.target.closest('button')) {
+                window.location.href = `./content_page.html?contentId=${item.id}`;
+            } else if (!e.target.closest('a')) {
+                window.location.href = `./content_page.html?contentId=${item.id}`;
+            }
+        });
+        resultsGrid.appendChild(card);
+    });
+
+    // Summary
+    const q = state.currentSearchTerm ? ` for "${state.currentSearchTerm}"` : '';
+    resultsSummary.textContent = `Showing ${meta.total === 0 ? 0 : meta.start + 1}-${meta.end} of ${meta.total} results${q}`;
+    paginationInfo.textContent = meta.pages > 1 ? `Page ${meta.page} of ${meta.pages}` : '';
+
+    // Pagination
+    pagination.innerHTML = '';
+    const prevLi = document.createElement('li');
+    prevLi.className = 'page-item ' + (meta.page === 1 ? 'disabled' : '');
+    prevLi.innerHTML = `<button class="page-link" aria-label="Previous">Previous</button>`;
+    prevLi.addEventListener('click', () => {
+        if (meta.page > 1) {
+            state.currentPage = meta.page - 1;
+            searchAndRender();
+        }
+    });
+    pagination.appendChild(prevLi);
+
+    for (let p = 1; p <= meta.pages; p++) {
+        const li = document.createElement('li');
+        li.className = 'page-item ' + (p === meta.page ? 'active' : '');
+        li.innerHTML = `<button class="page-link" aria-label="Go to page ${p}">${p}</button>`;
+        li.addEventListener('click', () => {
+            state.currentPage = p;
+            searchAndRender();
+        });
+        pagination.appendChild(li);
+    }
+
+    const nextLi = document.createElement('li');
+    nextLi.className = 'page-item ' + (meta.page === meta.pages ? 'disabled' : '');
+    nextLi.innerHTML = `<button class="page-link" aria-label="Next">Next</button>`;
+    nextLi.addEventListener('click', () => {
+        if (meta.page < meta.pages) {
+            state.currentPage = meta.page + 1;
+            searchAndRender();
+        }
+    });
+    pagination.appendChild(nextLi);
+}
+
+function renderChart(distribution) {
+    const ctx = document.getElementById('categoryChart');
+    const labels = Object.keys(distribution);
+    const values = labels.map(l => distribution[l]);
+    const colors = labels.map(l => ({
+        'Folk Stories': 'rgba(240,142,27,0.7)',
+        'Songs': 'rgba(0,153,210,0.7)',
+        'Festivals': 'rgba(0,119,78,0.7)',
+        'Temple Legends': 'rgba(154,41,106,0.7)'
+    } [l] || 'rgba(108,117,125,0.7)'));
+
+    if (chart) chart.destroy();
+    chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Items',
+                data: values,
+                backgroundColor: colors,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    enabled: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+}
+
+function computeDistribution(list) {
+    const dist = {
+        'Folk Stories': 0,
+        'Songs': 0,
+        'Festivals': 0,
+        'Temple Legends': 0
+    };
+    list.forEach(i => dist[i.category] = (dist[i.category] || 0) + 1);
+    return dist;
+}
+
+function startLoading() {
+    systemFeedback.classList.remove('d-none');
+    loadingState.classList.remove('d-none');
+    resultsGrid.classList.add('d-none');
+    emptyState.classList.add('d-none');
+}
+
+function endLoading() {
+    systemFeedback.classList.add('d-none');
+    loadingState.classList.add('d-none');
+    resultsGrid.classList.remove('d-none');
+}
+
+function searchAndRender() {
+    // sync URL and UI
+    setParams();
+    renderChips();
+    renderActiveTags();
+
+    // Show loading
+    startLoading();
+
+    // Simulate API delay
+    setTimeout(() => {
+        try {
+            // Apply sorting option and items/page
+            state.itemsPerPage = Number(itemsPerPageSelect.value);
+            state.sortBy = sortSelect.value;
+
+            const filtered = filterAndSort(mockResults);
+            const meta = paginate(filtered);
+
+            if (meta.total === 0) {
+                endLoading();
+                resultsGrid.innerHTML = '';
+                emptyState.classList.remove('d-none');
+                resultsSummary.textContent = 'No results to display';
+                pagination.innerHTML = '';
+                renderChart(computeDistribution([]));
+                Swal.fire({
+                    icon: 'info',
+                    title: 'No results found',
+                    text: 'Try different keywords or remove some filters.'
+                });
+                return;
+            }
+
+            emptyState.classList.add('d-none');
+            renderResults(meta.slice, meta);
+            renderChart(computeDistribution(filtered));
+            endLoading();
+        } catch (e) {
+            console.error(e);
+            endLoading();
+            Swal.fire({
+                icon: 'error',
+                title: 'Something went wrong',
+                text: 'Please try again later.'
+            });
+        }
+    }, 450);
+}
+
+// Event Listeners
+searchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.currentSearchTerm = searchInput.value.trim();
+    state.currentPage = 1;
+    searchAndRender();
+});
+
+headerSearchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.currentSearchTerm = headerSearchInput.value.trim();
+    searchInput.value = state.currentSearchTerm;
+    state.currentPage = 1;
+    searchAndRender();
+});
+
+itemsPerPageSelect.addEventListener('change', () => {
+    state.currentPage = 1;
+    searchAndRender();
+});
+sortSelect.addEventListener('change', () => {
+    state.currentPage = 1;
+    searchAndRender();
+});
+
+resetFiltersBtn.addEventListener('click', () => {
+    state.selectedCategories.clear();
+    state.currentSearchTerm = '';
+    state.currentPage = 1;
+    searchInput.value = '';
+    headerSearchInput.value = '';
+    searchAndRender();
+});
+
+tryAgainBtn.addEventListener('click', () => {
+    state.selectedCategories.clear();
+    state.currentSearchTerm = '';
+    state.currentPage = 1;
+    searchInput.value = '';
+    headerSearchInput.value = '';
+    searchAndRender();
+});
+
+// View switcher (optional body class toggle)
+document.getElementById('viewSwitcher').addEventListener('click', (e) => {
+    const opt = e.target.closest('.option');
+    if (!opt) return;
+    document.querySelectorAll('#viewSwitcher .option').forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+    const view = opt.dataset.view;
+    document.body.classList.remove('view-table', 'view-tiles', 'view-grid');
+    document.body.classList.add('view-' + view);
+});
+
+// Init from URL
+(function init() {
+    const {
+        q,
+        categories: selected
+    } = getParams();
+    state.currentSearchTerm = q || '';
+    searchInput.value = state.currentSearchTerm;
+    headerSearchInput.value = state.currentSearchTerm;
+    state.selectedCategories = new Set(selected.filter(c => categories.includes(c)));
+    // default per page
+    itemsPerPageSelect.value = '6';
+    sortSelect.value = 'relevance';
+    renderChips();
+    renderActiveTags();
+    searchAndRender();
+})();
+  </script>
+ </body>
+</html>

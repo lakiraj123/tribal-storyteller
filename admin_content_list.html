@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Admin Content List • Tribal Storyteller Admin
+  </title>
+  <!-- Brand Typography: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <!-- Global Theme Styles -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page-specific CSS -->
+  <link href="admin_content_list.css" rel="stylesheet"/>
+ </head>
+ <body class="d-flex flex-column min-vh-100">
+  <!-- Header (Admin Experience Header) -->
+  <style>
+   .ts-admin-navbar { background:#fff; border-bottom:1px solid #eee; }
+    .ts-admin-title { color: var(--ts-secondary); font-weight:600; }
+    .ts-admin-quick { background: var(--ts-primary); color:#222; border:none; }
+    .ts-admin-quick:hover { filter:brightness(0.95); }
+    .ts-admin-action { color:#444; }
+    .ts-admin-action:hover { color: var(--ts-secondary); }
+  </style>
+  <header class="ts-admin-navbar sticky-top">
+   <nav class="navbar navbar-expand-lg px-2 px-md-3">
+    <div class="container-fluid">
+     <div class="d-flex align-items-center">
+      <button aria-controls="adminSidebar" class="btn me-2 d-lg-none" data-bs-target="#adminSidebar" data-bs-toggle="offcanvas" type="button">
+       <i class="fa-solid fa-bars">
+       </i>
+      </button>
+      <a class="navbar-brand d-flex align-items-center" href="./admin_dashboard.html">
+       <img alt="Logo" class="me-2" onerror="this.src='https://picsum.photos/seed/ts-admin-logo/64/64'" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:32px"/>
+       <span class="ts-admin-title">
+        Tribal Storyteller Admin
+       </span>
+      </a>
+     </div>
+     <div class="d-none d-md-flex flex-grow-1 px-3">
+      <form action="./admin_content_list.html" class="w-100" method="GET" role="search">
+       <div class="input-group">
+        <input aria-label="Search" class="form-control" name="q" placeholder="Search content by title or tribe..." type="search"/>
+        <button class="btn btn-outline-secondary" type="submit">
+         <i class="fa-solid fa-magnifying-glass">
+         </i>
+        </button>
+       </div>
+      </form>
+     </div>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2">
+       <a class="btn ts-admin-quick btn-sm" href="./content_form.html">
+        <i class="fa-solid fa-plus me-1">
+        </i>
+        Add New
+       </a>
+      </li>
+      <li class="nav-item me-2">
+       <a class="ts-admin-action nav-link" href="./admin_dashboard.html" title="Notifications">
+        <i class="fa-solid fa-bell">
+        </i>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" role="button">
+        <i class="fa-solid fa-user-shield fa-lg me-1">
+        </i>
+        <span>
+         Admin
+        </span>
+       </a>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./admin_dashboard.html">
+          Profile
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./admin_dashboard.html">
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./admin_login.html">
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </nav>
+  </header>
+  <!-- Sidebar (Admin Experience Sidebar) -->
+  <style>
+   :root { --ts-primary:#f08e1b; --ts-secondary:#9a296a; }
+    #adminSidebar.offcanvas, #adminSidebar .offcanvas-body { background-color: var(--ts-secondary); color:#fff; }
+    #adminSidebar .brand-area { background: rgba(0,0,0,0.1); }
+    #adminSidebar .nav-link { color:#ffffffcc; border-radius:.5rem; padding:.5rem .75rem; }
+    #adminSidebar .nav-link:hover { color:#fff; background: rgba(255,255,255,0.12); }
+    #adminSidebar .nav-link.active { color:#1b0a11; background:#fff; }
+    #adminSidebar .submenu .nav-link { padding-left:1.75rem; }
+    #adminSidebar .badge-pill { background:#fff; color:#000; border-radius:10rem; }
+  </style>
+  <div class="offcanvas offcanvas-start offcanvas-md show border-0" data-bs-backdrop="false" data-bs-scroll="true" id="adminSidebar" style="width:280px;" tabindex="-1">
+   <div class="offcanvas-header brand-area align-items-center">
+    <a class="d-flex align-items-center text-decoration-none" href="./admin_dashboard.html">
+     <img alt="Logo" class="me-2" onerror="this.src='https://picsum.photos/seed/ts-admin-logo/72/72'" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:36px"/>
+     <span class="fw-semibold text-white">
+      Admin Panel
+     </span>
+    </a>
+    <button aria-label="Close" class="btn btn-sm btn-light d-md-none" data-bs-dismiss="offcanvas" type="button">
+     <i class="fa-solid fa-xmark">
+     </i>
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column">
+    <div class="d-flex align-items-center mb-3">
+     <i class="fa-solid fa-user-shield fa-2xl me-2">
+     </i>
+     <div>
+      <div class="fw-semibold">
+       Admin User
+      </div>
+      <small class="text-white-50">
+       Content Administrator
+      </small>
+     </div>
+    </div>
+    <nav>
+     <ul class="nav nav-pills flex-column gap-1">
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_dashboard.html">
+        <i class="fa-solid fa-gauge me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-controls="adminContentLibCollapse" aria-expanded="true" class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#adminContentLibCollapse" role="button">
+        <span>
+         <i class="fa-solid fa-table me-2">
+         </i>
+         Content Library
+        </span>
+        <i class="fa-solid fa-chevron-down small">
+        </i>
+       </a>
+       <div class="collapse show submenu" id="adminContentLibCollapse">
+        <ul class="nav flex-column ms-1 mt-1">
+         <li>
+          <a class="nav-link active" href="./admin_content_list.html">
+           <i class="fa-solid fa-list-check me-2">
+           </i>
+           All Content
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=pending_review">
+           <i class="fa-solid fa-clock-rotate-left me-2">
+           </i>
+           Pending Review
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=published">
+           <i class="fa-solid fa-check me-2">
+           </i>
+           Published
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=rejected">
+           <i class="fa-solid fa-xmark me-2">
+           </i>
+           Rejected
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./admin_content_list.html?status=draft">
+           <i class="fa-solid fa-pen-to-square me-2">
+           </i>
+           Drafts
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./content_form.html">
+        <i class="fa-solid fa-plus me-2">
+        </i>
+        Add New Content
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_content_list.html?status=pending_review">
+        <i class="fa-solid fa-list-check me-2">
+        </i>
+        Review Queue
+       </a>
+      </li>
+      <li class="nav-item mt-2">
+       <a class="nav-link" href="./admin_dashboard.html">
+        <i class="fa-solid fa-gear me-2">
+        </i>
+        Settings
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./admin_dashboard.html">
+        <i class="fa-solid fa-circle-question me-2">
+        </i>
+        Help
+       </a>
+      </li>
+     </ul>
+    </nav>
+    <div class="mt-auto pt-2">
+     <a class="btn btn-light w-100" href="./content_form.html">
+      <i class="fa-solid fa-plus me-2">
+      </i>
+      Add Content
+     </a>
+    </div>
+   </div>
+  </div>
+  <!-- Main Content Area -->
+  <main class="flex-grow-1" id="main">
+   <div class="admin-shell">
+    <div class="container-fluid">
+     <!-- Breadcrumb -->
+     <nav aria-label="breadcrumb" class="breadcrumb mb-2">
+      <ol class="breadcrumb mb-0">
+       <li class="breadcrumb-item">
+        <a href="./admin_dashboard.html">
+         Admin
+        </a>
+       </li>
+       <li class="breadcrumb-item">
+        <a href="./admin_content_list.html">
+         Content Library
+        </a>
+       </li>
+       <li aria-current="page" class="breadcrumb-item active">
+        All Content
+       </li>
+      </ol>
+     </nav>
+     <!-- Page Header -->
+     <div class="page-header">
+      <div class="d-flex align-items-center gap-2">
+       <h1 class="page-title mb-0">
+        All Content
+       </h1>
+       <span class="badge-soft info" id="totalCountBadge">
+        Loading…
+       </span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+       <button class="btn btn-light" id="refreshBtn" type="button">
+        <i class="fa-solid fa-rotate">
+        </i>
+        Refresh
+       </button>
+       <button class="btn btn-outline-secondary" id="exportCsvBtn" type="button">
+        <i class="fa-solid fa-file-csv">
+        </i>
+        Export CSV
+       </button>
+       <a class="btn btn-primary" href="./content_form.html">
+        <i class="fa-solid fa-plus me-1">
+        </i>
+        Add New Content
+       </a>
+      </div>
+     </div>
+     <!-- Top Summary and Chart -->
+     <div class="row g-3 mb-3">
+      <div class="col-12 col-lg-8">
+       <!-- Content Management Panel: Controls -->
+       <div class="app-card">
+        <div class="card-header">
+         <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-filter text-muted">
+          </i>
+          <span class="widget-title">
+           Filters &amp; Search
+          </span>
+         </div>
+         <button class="btn btn-sm btn-light" id="resetFiltersBtn">
+          <i class="fa-solid fa-rotate-left">
+          </i>
+          Reset
+         </button>
+        </div>
+        <div class="card-body">
+         <div class="row g-2 align-items-center">
+          <div class="col-12 col-md-6 col-xl-5">
+           <label class="form-label mb-1" for="searchInput">
+            Search
+           </label>
+           <div class="input-group">
+            <span class="input-group-text">
+             <i class="fa-solid fa-magnifying-glass">
+             </i>
+            </span>
+            <input class="form-control" id="searchInput" placeholder="Search by title or tribe..." type="search"/>
+           </div>
+           <div class="form-text">
+            Press Enter or pause typing to search.
+           </div>
+          </div>
+          <div class="col-12 col-md-3 col-xl-3">
+           <label class="form-label mb-1" for="statusFilter">
+            Status
+           </label>
+           <select class="form-select" id="statusFilter">
+            <option value="">
+             All
+            </option>
+            <option>
+             Published
+            </option>
+            <option>
+             Pending Review
+            </option>
+            <option>
+             Draft
+            </option>
+            <option>
+             Rejected
+            </option>
+           </select>
+          </div>
+          <div class="col-12 col-md-3 col-xl-3">
+           <label class="form-label mb-1" for="categoryFilter">
+            Category
+           </label>
+           <select class="form-select" id="categoryFilter">
+            <option value="">
+             All
+            </option>
+           </select>
+          </div>
+          <div class="col-12 col-md-12 col-xl-1 d-flex align-items-end">
+           <a class="btn btn-primary w-100" href="./content_form.html">
+            <i class="fa-solid fa-plus me-1">
+            </i>
+            Add
+           </a>
+          </div>
+         </div>
+         <div class="mt-3 small text-muted" id="activeFiltersSummary">
+          No filters applied.
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-12 col-lg-4">
+       <div class="metric-card h-100">
+        <div class="d-flex align-items-center justify-content-between">
+         <div>
+          <div class="metric-title">
+           Content by Status
+          </div>
+          <div class="text-muted">
+           Distribution
+          </div>
+         </div>
+         <i class="fa-solid fa-chart-pie text-info">
+         </i>
+        </div>
+        <canvas aria-label="Content status distribution" height="140" id="statusChart" role="img">
+        </canvas>
+       </div>
+      </div>
+     </div>
+     <!-- Loading / Error States -->
+     <div class="loading-state mb-3" id="loadingState" style="display:none;">
+      <div class="skeleton" style="height:18px;width:40%;">
+      </div>
+      <div class="skeleton" style="height:18px;width:60%;">
+      </div>
+      <div class="skeleton" style="height:180px;width:100%;">
+      </div>
+     </div>
+     <div class="error-state mb-3" id="errorState" style="display:none;">
+      <i class="fa-solid fa-triangle-exclamation text-warning fa-2xl">
+      </i>
+      <div>
+       <h5 class="mb-1">
+        We couldn't load the content
+       </h5>
+       <p class="empty-state-text mb-2">
+        Please check your connection and try again.
+       </p>
+       <button class="btn btn-primary retry-button" id="retryBtn">
+        <i class="fa-solid fa-rotate">
+        </i>
+        Retry
+       </button>
+      </div>
+     </div>
+     <!-- Table Card -->
+     <div class="app-card" id="contentTableCard">
+      <div class="card-header">
+       <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-table-list text-muted">
+        </i>
+        <span class="widget-title">
+         Content List
+        </span>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <div class="input-group input-group-sm" style="width: 180px;">
+         <span class="input-group-text">
+          Rows
+         </span>
+         <select class="form-select form-select-sm" id="pageSizeSelect">
+          <option>
+           10
+          </option>
+          <option>
+           20
+          </option>
+          <option>
+           50
+          </option>
+         </select>
+        </div>
+        <span class="text-muted small" id="showingInfo">
+         Showing 0–0 of 0
+        </span>
+       </div>
+      </div>
+      <div class="card-body p-0">
+       <div class="table-responsive">
+        <table class="table table-theme table-hover mb-0" id="contentTable">
+         <thead>
+          <tr>
+           <th class="sortable" data-col="title">
+            Title
+            <i class="fa-solid fa-sort">
+            </i>
+           </th>
+           <th class="sortable" data-col="tribe">
+            Tribe
+            <i class="fa-solid fa-sort">
+            </i>
+           </th>
+           <th class="sortable" data-col="category">
+            Category
+            <i class="fa-solid fa-sort">
+            </i>
+           </th>
+           <th class="sortable" data-col="status">
+            Status
+            <i class="fa-solid fa-sort">
+            </i>
+           </th>
+           <th class="sortable" data-col="lastModified">
+            Last Modified
+            <i class="fa-solid fa-sort">
+            </i>
+           </th>
+           <th>
+            Actions
+           </th>
+          </tr>
+         </thead>
+         <tbody id="contentTbody">
+          <!-- Rows injected by JS -->
+         </tbody>
+        </table>
+       </div>
+      </div>
+      <div class="card-footer d-flex align-items-center justify-content-between flex-wrap gap-2">
+       <div class="text-muted small" id="selectionInfo">
+        0 selected
+       </div>
+       <nav aria-label="Pagination">
+        <ul class="pagination pagination-sm mb-0" id="pagination">
+         <!-- Pagination injected by JS -->
+        </ul>
+       </nav>
+      </div>
+     </div>
+     <!-- System feedback area -->
+     <div aria-live="polite" class="mt-3" id="feedbackArea">
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer (Admin Experience Footer) -->
+  <style>
+   .ts-admin-footer { background:#faf7fb; border-top:1px solid #eee; color:#555; }
+    .ts-admin-footer a { color: var(--ts-secondary); text-decoration:none; }
+    .ts-admin-footer a:hover { text-decoration:underline; }
+  </style>
+  <footer class="ts-admin-footer py-3 mt-auto">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center">
+     <img alt="Logo" class="me-2" onerror="this.src='https://picsum.photos/seed/ts-admin-logo/40/40'" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px"/>
+     <span class="small">
+      Tribal Storyteller Admin
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-secondary" href="./content_form.html">
+      <i class="fa-solid fa-plus me-1">
+      </i>
+      Add Content
+     </a>
+     <a class="btn btn-sm btn-outline-secondary" href="./admin_content_list.html?status=pending_review">
+      <i class="fa-solid fa-list-check me-1">
+      </i>
+      Review Queue
+     </a>
+     <a class="small ms-2" href="./content_page.html">
+      Terms
+     </a>
+     <a class="small ms-2" href="./content_page.html">
+      Privacy
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Chart.js for small status chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Page State
+const state = {
+    allData: [],
+    filtered: [],
+    isLoading: false,
+    searchTerm: '',
+    selectedStatus: '',
+    selectedCategory: '',
+    sortColumn: 'lastModified',
+    sortDirection: 'desc',
+    currentPage: 1,
+    pageSize: 10
+};
+
+const els = {
+    totalCountBadge: document.getElementById('totalCountBadge'),
+    searchInput: document.getElementById('searchInput'),
+    statusFilter: document.getElementById('statusFilter'),
+    categoryFilter: document.getElementById('categoryFilter'),
+    resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+    contentTbody: document.getElementById('contentTbody'),
+    showingInfo: document.getElementById('showingInfo'),
+    selectionInfo: document.getElementById('selectionInfo'),
+    pagination: document.getElementById('pagination'),
+    pageSizeSelect: document.getElementById('pageSizeSelect'),
+    loadingState: document.getElementById('loadingState'),
+    errorState: document.getElementById('errorState'),
+    retryBtn: document.getElementById('retryBtn'),
+    refreshBtn: document.getElementById('refreshBtn'),
+    exportCsvBtn: document.getElementById('exportCsvBtn'),
+    activeFiltersSummary: document.getElementById('activeFiltersSummary')
+};
+
+// Utility: debounce
+function debounce(fn, delay = 350) {
+    let timer;
+    return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), delay);
+    };
+}
+
+// Mock data generator
+function generateMockData() {
+    const categories = ['Mythology', 'Rituals', 'Artifacts', 'Oral Histories', 'Festivals'];
+    const tribes = ['Lakota', 'Navajo', 'Yoruba', 'Maori', 'Inuit', 'Ashanti', 'Zulu', 'Cherokee'];
+    const statuses = ['Published', 'Pending Review', 'Draft', 'Rejected'];
+    const titles = [
+        'The Origin of the River', 'Ceremony of the First Snow', 'Golden Mask of the Ancients', 'The Night Chant',
+        'Song of the Whale Rider', 'Feast of the Harvest Moon', 'The Weavers of Time', 'Guardians of the Plains',
+        'Drums at Dawn', 'Echoes in the Canyon', 'The Story of the Firestarter', 'Path of the Ancestor'
+    ];
+    let id = 101;
+    const data = [];
+    for (let i = 0; i < 36; i++) {
+        const title = titles[i % titles.length] + ' ' + (i + 1);
+        const tribe = tribes[i % tribes.length];
+        const category = categories[i % categories.length];
+        const status = statuses[i % statuses.length];
+        const daysAgo = Math.floor(Math.random() * 120);
+        const dt = new Date();
+        dt.setDate(dt.getDate() - daysAgo);
+        data.push({
+            id: id++,
+            title,
+            tribe,
+            category,
+            status,
+            lastModified: dt.toISOString()
+        });
+    }
+    return data;
+}
+
+// Load data (simulate API)
+async function fetchContent() {
+    try {
+        state.isLoading = true;
+        els.loadingState.style.display = '';
+        els.errorState.style.display = 'none';
+        await new Promise(r => setTimeout(r, 500)); // simulate latency
+        // In real page, parse URL params for status
+        state.allData = generateMockData();
+        const url = new URL(window.location.href);
+        const statusParam = url.searchParams.get('status');
+        if (statusParam) {
+            const map = {
+                published: 'Published',
+                draft: 'Draft',
+                rejected: 'Rejected',
+                pending_review: 'Pending Review'
+            };
+            state.selectedStatus = map[statusParam] || '';
+            els.statusFilter.value = state.selectedStatus;
+        }
+        buildCategoryOptions();
+        applyFilters();
+        state.isLoading = false;
+        els.loadingState.style.display = 'none';
+        updateStatusChart();
+    } catch (e) {
+        console.error(e);
+        state.isLoading = false;
+        els.loadingState.style.display = 'none';
+        els.errorState.style.display = '';
+    }
+}
+
+function buildCategoryOptions() {
+    const categories = Array.from(new Set(state.allData.map(d => d.category))).sort();
+    els.categoryFilter.innerHTML = '<option value="">All</option>' + categories.map(c => `<option>${c}</option>`).join('');
+}
+
+function applyFilters() {
+    const q = state.searchTerm.trim().toLowerCase();
+    let results = state.allData.filter(item => {
+        const matchesQ = !q || item.title.toLowerCase().includes(q) || item.tribe.toLowerCase().includes(q);
+        const matchesStatus = !state.selectedStatus || item.status === state.selectedStatus;
+        const matchesCategory = !state.selectedCategory || item.category === state.selectedCategory;
+        return matchesQ && matchesStatus && matchesCategory;
+    });
+    state.filtered = results;
+    state.currentPage = 1; // reset page on filter
+    sortData();
+    render();
+}
+
+function sortData() {
+    const dir = state.sortDirection === 'asc' ? 1 : -1;
+    const col = state.sortColumn;
+    state.filtered.sort((a, b) => {
+        let va = a[col],
+            vb = b[col];
+        if (col === 'lastModified') {
+            va = new Date(va).getTime();
+            vb = new Date(vb).getTime();
+        }
+        if (typeof va === 'string') {
+            va = va.toLowerCase();
+            vb = vb.toLowerCase();
+        }
+        if (va < vb) return -1 * dir;
+        if (va > vb) return 1 * dir;
+        return 0;
+    });
+}
+
+function render() {
+    const total = state.filtered.length;
+    els.totalCountBadge.textContent = total + ' items';
+
+    // Active filters summary
+    const parts = [];
+    if (state.searchTerm) parts.push(`Search: "${state.searchTerm}"`);
+    if (state.selectedStatus) parts.push(`Status: ${state.selectedStatus}`);
+    if (state.selectedCategory) parts.push(`Category: ${state.selectedCategory}`);
+    els.activeFiltersSummary.textContent = parts.length ? ('Active - ' + parts.join(' • ')) : 'No filters applied.';
+
+    // Pagination slice
+    const startIdx = (state.currentPage - 1) * state.pageSize;
+    const endIdx = Math.min(startIdx + state.pageSize, total);
+    const pageItems = state.filtered.slice(startIdx, endIdx);
+
+    // Render rows
+    els.contentTbody.innerHTML = pageItems.map(renderRow).join('');
+
+    // Showing info
+    els.showingInfo.textContent = total ? `Showing ${startIdx+1}–${endIdx} of ${total}` : 'No results';
+
+    // Pagination controls
+    renderPagination(total);
+
+    // Bind row action events
+    bindRowActionEvents();
+
+    // Update sort icons visuals
+    updateSortIcons();
+}
+
+function renderRow(item) {
+    const date = new Date(item.lastModified);
+    const dateText = date.toLocaleString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+    const statusBadge = statusToBadge(item.status);
+    const reviewBtn = item.status === 'Pending Review' ? `<button class="btn btn-sm btn-info me-1" data-action="review" data-id="${item.id}"><i class="fa-solid fa-list-check me-1"></i>Review</button>` : '';
+    return `
+        <tr>
+          <td>
+            <div class="fw-semibold">${escapeHtml(item.title)}</div>
+            <div class="text-muted small">#${item.id}</div>
+          </td>
+          <td>${escapeHtml(item.tribe)}</td>
+          <td>${escapeHtml(item.category)}</td>
+          <td>${statusBadge}</td>
+          <td><span class="text-muted">${dateText}</span></td>
+          <td>
+            ${reviewBtn}
+            <button class="btn btn-sm btn-light me-1" data-action="edit" data-id="${item.id}"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-sm btn-danger" data-action="delete" data-id="${item.id}"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `;
+}
+
+function bindRowActionEvents() {
+    els.contentTbody.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = Number(btn.getAttribute('data-id'));
+            const action = btn.getAttribute('data-action');
+            if (action === 'edit') {
+                window.location.href = `./content_form.html?id=${id}&mode=edit`;
+            } else if (action === 'review') {
+                window.location.href = `./content_review_page.html?id=${id}`;
+            } else if (action === 'delete') {
+                confirmDelete(id);
+            }
+        });
+    });
+}
+
+function statusToBadge(status) {
+    const map = {
+        'Published': 'success',
+        'Pending Review': 'warning',
+        'Draft': 'neutral',
+        'Rejected': 'error'
+    };
+    if (status === 'Draft') return `<span class="badge-soft">${status}</span>`;
+    const cls = map[status] || 'info';
+    return `<span class="badge-soft ${cls}">${status}</span>`;
+}
+
+function escapeHtml(str) {
+    return String(str).replace(/[&<>'"]/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '\'': '&#39;',
+        '"': '&quot;'
+    } [c]));
+}
+
+function renderPagination(total) {
+    const pages = Math.ceil(total / state.pageSize) || 1;
+    const cur = state.currentPage;
+    const items = [];
+    items.push(`<li class="page-item ${cur===1?'disabled':''}"><a class="page-link" href="#" data-page="prev">Prev</a></li>`);
+    const windowSize = 5;
+    let start = Math.max(1, cur - Math.floor(windowSize / 2));
+    let end = Math.min(pages, start + windowSize - 1);
+    if (end - start + 1 < windowSize) start = Math.max(1, end - windowSize + 1);
+    for (let p = start; p <= end; p++) {
+        items.push(`<li class="page-item ${p===cur?'active':''}"><a class="page-link" href="#" data-page="${p}">${p}</a></li>`);
+    }
+    items.push(`<li class="page-item ${cur===pages?'disabled':''}"><a class="page-link" href="#" data-page="next">Next</a></li>`);
+    els.pagination.innerHTML = items.join('');
+    els.pagination.querySelectorAll('a[data-page]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const val = a.getAttribute('data-page');
+            const pages = Math.ceil(state.filtered.length / state.pageSize) || 1;
+            if (val === 'prev' && state.currentPage > 1) state.currentPage--;
+            else if (val === 'next' && state.currentPage < pages) state.currentPage++;
+            else if (!isNaN(Number(val))) state.currentPage = Number(val);
+            render();
+        });
+    });
+}
+
+function updateSortIcons() {
+    document.querySelectorAll('#contentTable thead th.sortable').forEach(th => {
+        const icon = th.querySelector('i');
+        icon.className = 'fa-solid fa-sort';
+        const col = th.dataset.col;
+        if (col === state.sortColumn) {
+            icon.className = state.sortDirection === 'asc' ? 'fa-solid fa-sort-up' : 'fa-solid fa-sort-down';
+        }
+    });
+}
+
+function attachHandlers() {
+    els.searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') e.preventDefault();
+    });
+    els.searchInput.addEventListener('input', debounce(() => {
+        state.searchTerm = els.searchInput.value;
+        applyFilters();
+    }, 350));
+
+    els.statusFilter.addEventListener('change', () => {
+        state.selectedStatus = els.statusFilter.value;
+        applyFilters();
+    });
+    els.categoryFilter.addEventListener('change', () => {
+        state.selectedCategory = els.categoryFilter.value;
+        applyFilters();
+    });
+
+    els.pageSizeSelect.addEventListener('change', () => {
+        state.pageSize = Number(els.pageSizeSelect.value) || 10;
+        state.currentPage = 1;
+        render();
+    });
+
+    els.resetFiltersBtn.addEventListener('click', () => {
+        els.searchInput.value = '';
+        els.statusFilter.value = '';
+        els.categoryFilter.value = '';
+        state.searchTerm = '';
+        state.selectedStatus = '';
+        state.selectedCategory = '';
+        applyFilters();
+    });
+
+    document.querySelectorAll('#contentTable thead th.sortable').forEach(th => {
+        th.style.cursor = 'pointer';
+        th.addEventListener('click', () => {
+            const col = th.dataset.col;
+            if (state.sortColumn === col) {
+                state.sortDirection = state.sortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                state.sortColumn = col;
+                state.sortDirection = 'asc';
+            }
+            sortData();
+            render();
+        });
+    });
+
+    els.retryBtn.addEventListener('click', fetchContent);
+    els.refreshBtn.addEventListener('click', fetchContent);
+
+    els.exportCsvBtn.addEventListener('click', () => exportToCsv());
+}
+
+async function confirmDelete(id) {
+    const item = state.allData.find(d => d.id === id);
+    const res = await Swal.fire({
+        title: 'Delete content?',
+        html: `<div class="text-start">You are about to delete <strong>${escapeHtml(item?.title || ('#' + id))}</strong>.<br>This action cannot be undone.</div>`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, delete',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#CD2026'
+    });
+    if (res.isConfirmed) {
+        // Simulate API delete
+        await new Promise(r => setTimeout(r, 300));
+        state.allData = state.allData.filter(d => d.id !== id);
+        applyFilters();
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: 'Content deleted',
+            showConfirmButton: false,
+            timer: 1800
+        });
+    }
+}
+
+function exportToCsv() {
+    const headers = ['ID', 'Title', 'Tribe', 'Category', 'Status', 'Last Modified'];
+    const rows = state.filtered.map(d => [d.id, d.title, d.tribe, d.category, d.status, d.lastModified]);
+    const csv = [headers.join(','), ...rows.map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(','))].join('\n');
+    const blob = new Blob([csv], {
+        type: 'text/csv;charset=utf-8;'
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'content_export.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+// Chart rendering
+let statusChart;
+
+function updateStatusChart() {
+    const counts = {
+        'Published': 0,
+        'Pending Review': 0,
+        'Draft': 0,
+        'Rejected': 0
+    };
+    state.allData.forEach(d => {
+        if (counts[d.status] !== undefined) counts[d.status]++;
+    });
+    const ctx = document.getElementById('statusChart');
+    const data = {
+        labels: Object.keys(counts),
+        datasets: [{
+            data: Object.values(counts),
+            backgroundColor: ['#2ecc71', '#f1c40f', '#bdc3c7', '#e74c3c']
+        }]
+    };
+    if (statusChart) {
+        statusChart.data = data;
+        statusChart.update();
+        return;
+    }
+    statusChart = new Chart(ctx, {
+        type: 'doughnut',
+        data,
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                },
+                tooltip: {
+                    enabled: true
+                }
+            },
+            maintainAspectRatio: false
+        }
+    });
+}
+
+// Init
+attachHandlers();
+fetchContent();
+  </script>
+ </body>
+</html>

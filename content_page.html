@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Content Page | Tribal Storyteller
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2Pkf1R5d2HfGx0L1r1x6JQq2JfQ2Pj3GQ2P7G1xG8fM9G3rK7n4h3r3fQ==" referrerpolicy="no-referrer" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="content_page.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- Header (Public Experience Header) -->
+  <style>
+   .ts-public-navbar { background: #ffffff; border-bottom: 1px solid #eee; }
+    .ts-brand-title { color: var(--ts-secondary); font-weight: 600; }
+    .ts-search-input { border:1px solid #ddd; }
+    .ts-action-btn { color:#444; }
+    .ts-action-btn:hover { color: var(--ts-secondary); }
+    .ts-badge-dot { position:absolute; top:0; right:0; width:8px; height:8px; background: var(--ts-primary); border-radius:50%; }
+  </style>
+  <header class="ts-public-navbar sticky-top">
+   <nav class="navbar navbar-expand-lg px-2 px-md-3">
+    <div class="container-fluid">
+     <div class="d-flex align-items-center">
+      <button aria-controls="publicSidebar" class="btn me-2 d-lg-none" data-bs-target="#publicSidebar" data-bs-toggle="offcanvas" type="button">
+       <i class="fa-solid fa-bars">
+       </i>
+      </button>
+      <a class="navbar-brand d-flex align-items-center" href="./home_page.html">
+       <img alt="Logo" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px"/>
+       <span class="ts-brand-title">
+        Tribal Storyteller
+       </span>
+      </a>
+     </div>
+     <div class="d-none d-md-flex flex-grow-1 px-3">
+      <form action="./search_results.html" class="w-100" method="GET" role="search">
+       <div class="input-group">
+        <input aria-label="Search" class="form-control ts-search-input" name="q" placeholder="Search by tribe name..." type="search"/>
+        <button class="btn btn-outline-secondary" type="submit">
+         <i class="fa-solid fa-magnifying-glass">
+         </i>
+        </button>
+       </div>
+      </form>
+     </div>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2 d-none d-md-block">
+       <a class="btn btn-sm btn-outline-secondary" href="./search_results.html?category=Folk%20Stories">
+        Folk Stories
+       </a>
+      </li>
+      <li class="nav-item position-relative me-2">
+       <a class="ts-action-btn nav-link position-relative" href="./home_page.html#notifications" title="Notifications">
+        <i class="fa-solid fa-bell">
+        </i>
+        <span class="ts-badge-dot">
+        </span>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" role="button">
+        <i class="fa-solid fa-circle-user fa-lg me-1">
+        </i>
+        <span>
+         Account
+        </span>
+       </a>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./authentication_page.html">
+          Login / Sign Up
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./home_page.html#settings">
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./authentication_page.html?logout=1">
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </nav>
+  </header>
+  <!-- Sidebar (Public Experience Sidebar) -->
+  <style>
+   :root { --ts-primary:#f08e1b; --ts-secondary:#9a296a; }
+    #publicSidebar.offcanvas, #publicSidebar .offcanvas-body { background-color: var(--ts-secondary); color:#fff; }
+    #publicSidebar .brand-area { background: rgba(0,0,0,0.1); }
+    #publicSidebar .nav-link { color:#ffffffcc; border-radius:.5rem; padding:.5rem .75rem; }
+    #publicSidebar .nav-link:hover { color:#fff; background: rgba(255,255,255,0.12); }
+    #publicSidebar .nav-link.active { color:#1b0a11; background:#fff; }
+    #publicSidebar .submenu .nav-link { padding-left:1.75rem; }
+    #publicSidebar .quick-action { background: var(--ts-primary); color:#222; border:none; }
+    #publicSidebar .quick-action:hover { filter: brightness(0.95); }
+  </style>
+  <div class="offcanvas offcanvas-start offcanvas-md show border-0" data-bs-backdrop="false" data-bs-scroll="true" id="publicSidebar" style="width:280px;" tabindex="-1">
+   <div class="offcanvas-header brand-area align-items-center">
+    <a class="d-flex align-items-center text-decoration-none" href="./home_page.html">
+     <img alt="Tribal Storyteller Logo" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:36px;"/>
+     <span class="fw-semibold text-white">
+      Tribal Storyteller
+     </span>
+    </a>
+    <button aria-label="Close" class="btn btn-sm btn-light d-md-none" data-bs-dismiss="offcanvas" type="button">
+     <i class="fa-solid fa-xmark">
+     </i>
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column">
+    <div class="d-flex align-items-center mb-3">
+     <i class="fa-solid fa-circle-user fa-2xl me-2">
+     </i>
+     <div>
+      <div class="fw-semibold">
+       Guest/User
+      </div>
+      <small class="text-white-50">
+       Public Experience
+      </small>
+     </div>
+    </div>
+    <nav>
+     <ul class="nav nav-pills flex-column gap-1">
+      <li class="nav-item">
+       <a class="nav-link" href="./home_page.html">
+        <i class="fa-solid fa-house me-2">
+        </i>
+        Home
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./map_page.html">
+        <i class="fa-solid fa-map me-2">
+        </i>
+        Explore Map
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./search_results.html">
+        <i class="fa-solid fa-magnifying-glass me-2">
+        </i>
+        Search
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-controls="publicCategoriesCollapse" aria-expanded="false" class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#publicCategoriesCollapse" role="button">
+        <span>
+         <i class="fa-solid fa-list me-2">
+         </i>
+         Categories
+        </span>
+        <i class="fa-solid fa-chevron-down small">
+        </i>
+       </a>
+       <div class="collapse submenu" id="publicCategoriesCollapse">
+        <ul class="nav flex-column ms-1 mt-1">
+         <li>
+          <a class="nav-link" href="./search_results.html?category=Folk%20Stories">
+           <i class="fa-solid fa-book-open me-2">
+           </i>
+           Folk Stories
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./search_results.html?category=Songs">
+           <i class="fa-solid fa-music me-2">
+           </i>
+           Songs
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./search_results.html?category=Festivals">
+           <i class="fa-solid fa-drum me-2">
+           </i>
+           Festivals
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./search_results.html?category=Temple%20Legends">
+           <i class="fa-solid fa-gopuram me-2">
+           </i>
+           Temple Legends
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+      <li class="nav-item mt-2">
+       <a class="nav-link" href="./home_page.html#help">
+        <i class="fa-solid fa-circle-question me-2">
+        </i>
+        Help
+       </a>
+      </li>
+     </ul>
+    </nav>
+    <div class="mt-auto">
+     <a class="btn quick-action w-100" href="./map_page.html">
+      <i class="fa-solid fa-compass me-2">
+      </i>
+      Start Exploring
+     </a>
+    </div>
+   </div>
+  </div>
+  <!-- Main content wrapper (shifted when sidebar visible on md+) -->
+  <main class="with-sidebar" id="mainContent">
+   <div class="container-fluid px-3 px-md-4 py-3">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb">
+     <ol class="breadcrumb mb-2">
+      <li class="breadcrumb-item">
+       <a href="./home_page.html">
+        Home
+       </a>
+      </li>
+      <li class="breadcrumb-item">
+       <a href="./search_results.html">
+        Content
+       </a>
+      </li>
+      <li aria-current="page" class="breadcrumb-item active">
+       Sample Story: The River's Song
+      </li>
+     </ol>
+    </nav>
+    <!-- Page header -->
+    <div class="page-header mb-3">
+     <div class="d-flex align-items-center gap-2">
+      <h1 class="page-title m-0">
+       The River's Song
+      </h1>
+      <span class="badge-soft secondary ms-1">
+       Folk Story
+      </span>
+      <span class="badge-soft info ms-1">
+       Language: Tamil
+      </span>
+     </div>
+     <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-light" data-bs-title="Save to library" data-bs-toggle="tooltip" id="btnSave">
+       <i class="fa-regular fa-bookmark me-1">
+       </i>
+       Save
+      </button>
+      <button class="btn btn-info" data-bs-title="Share" data-bs-toggle="tooltip" id="btnShare">
+       <i class="fa-solid fa-share-nodes me-1">
+       </i>
+       Share
+      </button>
+     </div>
+    </div>
+    <!-- System feedback area (hidden by default) -->
+    <div class="alert alert-warning d-none" id="systemAlert" role="alert">
+     <i class="fa-solid fa-circle-info me-1">
+     </i>
+     Heads up: Network is slow. Media may buffer.
+    </div>
+    <!-- Immersive Content Player -->
+    <section class="app-card" id="immersivePlayer">
+     <div class="card-body">
+      <div class="row g-3 align-items-stretch">
+       <div class="col-12 col-lg-5">
+        <div class="ratio ratio-16x9 rounded overflow-hidden bg-muted position-relative">
+         <div class="skeleton position-absolute top-0 start-0 w-100 h-100" id="imageSkeleton">
+         </div>
+         <img alt="Cultural Artwork" class="w-100 h-100 object-fit-cover d-none" id="contentImage" onerror="this.onerror=null;this.src='https://picsum.photos/seed/cultural-fallback/1200/675?grayscale'; this.classList.remove('d-none'); document.getElementById('imageSkeleton').classList.add('d-none');" src=""/>
+        </div>
+        <div class="d-flex align-items-center gap-2 mt-2 small text-muted">
+         <i class="fa-solid fa-image">
+         </i>
+         <span id="imageCredit">
+          AI-generated artwork • Placeholder while loading
+         </span>
+        </div>
+       </div>
+       <div class="col-12 col-lg-7 d-flex flex-column">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+         <div class="d-flex align-items-center gap-2">
+          <span class="badge-soft primary">
+           <i class="fa-solid fa-ear-listen me-1">
+           </i>
+           Narrated
+          </span>
+          <span class="badge-soft success">
+           <i class="fa-solid fa-wave-square me-1">
+           </i>
+           Synchronized Text
+          </span>
+         </div>
+         <div class="text-muted small">
+          <i class="fa-regular fa-clock me-1">
+          </i>
+          <span id="metaDuration">
+           --:--
+          </span>
+         </div>
+        </div>
+        <div class="skeleton mb-2" id="textSkeleton" style="height: 180px;">
+        </div>
+        <div aria-label="Synchronized text viewer" class="sync-text-container border rounded p-3 bg-surface flex-grow-1 overflow-auto" id="syncTextContainer" style="min-height:220px; max-height:46vh;" tabindex="0">
+         <!-- tokens inserted by JS -->
+        </div>
+        <div class="d-flex align-items-center justify-content-between mt-2">
+         <small class="text-muted">
+          Auto-scroll is enabled. You can scroll manually anytime.
+         </small>
+         <div class="form-check form-switch">
+          <input checked="" class="form-check-input" id="autoScrollSwitch" role="switch" type="checkbox"/>
+          <label class="form-check-label" for="autoScrollSwitch">
+           Auto-scroll
+          </label>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- Metrics & Insights -->
+    <section class="mt-4">
+     <div class="row g-3">
+      <div class="col-12 col-lg-6">
+       <div class="card h-100">
+        <div class="card-header">
+         <div class="title d-flex align-items-center gap-2">
+          <i class="fa-solid fa-chart-line text-info">
+          </i>
+          <span>
+           Engagement (Last 7 Days)
+          </span>
+         </div>
+         <div class="text-muted small">
+          Listens per day
+         </div>
+        </div>
+        <div class="card-body">
+         <canvas aria-label="Engagement line chart" height="160" id="engagementChart" role="img">
+         </canvas>
+        </div>
+       </div>
+      </div>
+      <div class="col-12 col-lg-6">
+       <div class="card h-100">
+        <div class="card-header">
+         <div class="title d-flex align-items-center gap-2">
+          <i class="fa-solid fa-list-ul text-primary">
+          </i>
+          <span>
+           Related Content
+          </span>
+         </div>
+         <div class="d-flex gap-2">
+          <select class="form-select form-select-sm" id="filterType" style="max-width:180px;">
+           <option value="">
+            All Types
+           </option>
+           <option value="Folk Story">
+            Folk Story
+           </option>
+           <option value="Song">
+            Song
+           </option>
+           <option value="Legend">
+            Legend
+           </option>
+          </select>
+          <input class="form-control form-control-sm" id="searchRelated" placeholder="Search..." style="max-width:220px;" type="search"/>
+         </div>
+        </div>
+        <div class="card-body p-0">
+         <div class="table-responsive">
+          <table class="table table-theme align-middle mb-0" id="relatedTable">
+           <thead>
+            <tr>
+             <th data-sort="title" role="button">
+              Title
+              <i class="fa-solid fa-sort ms-1">
+              </i>
+             </th>
+             <th data-sort="type" role="button">
+              Type
+              <i class="fa-solid fa-sort ms-1">
+              </i>
+             </th>
+             <th data-sort="length" role="button">
+              Length
+              <i class="fa-solid fa-sort ms-1">
+              </i>
+             </th>
+             <th data-sort="lang" role="button">
+              Lang
+              <i class="fa-solid fa-sort ms-1">
+              </i>
+             </th>
+             <th data-sort="date" role="button">
+              Published
+              <i class="fa-solid fa-sort ms-1">
+              </i>
+             </th>
+             <th>
+              Actions
+             </th>
+            </tr>
+           </thead>
+           <tbody>
+            <!-- rows via JS -->
+           </tbody>
+          </table>
+         </div>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+         <small class="text-muted" id="paginationInfo">
+          Showing 0–0 of 0
+         </small>
+         <div aria-label="Pagination" class="btn-group btn-group-sm" role="group">
+          <button class="btn btn-light" disabled="" id="prevPage">
+           <i class="fa-solid fa-chevron-left">
+           </i>
+          </button>
+          <button class="btn btn-light" disabled="" id="nextPage">
+           <i class="fa-solid fa-chevron-right">
+           </i>
+          </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </main>
+  <!-- Fixed Audio Control Bar -->
+  <div class="bg-white border-top shadow-sm py-2 px-2 px-md-3" id="audioControlBar">
+   <div class="d-flex align-items-center gap-2 gap-md-3">
+    <button aria-label="Play/Pause" class="btn btn-primary btn-icon" data-bs-title="Play / Pause" data-bs-toggle="tooltip" disabled="" id="btnPlayPause">
+     <i class="fa-solid fa-play" id="playIcon">
+     </i>
+    </button>
+    <div class="flex-grow-1 d-flex flex-column">
+     <div class="d-flex align-items-center justify-content-between small text-muted">
+      <span id="currentTimeLabel">
+       0:00
+      </span>
+      <span id="durationLabel">
+       0:00
+      </span>
+     </div>
+     <input aria-label="Seek" class="form-range" id="seekBar" max="0" min="0" step="0.01" type="range" value="0"/>
+    </div>
+    <div class="d-none d-md-flex align-items-center gap-2" style="min-width:180px;">
+     <i class="fa-solid fa-volume-high" id="volumeIcon">
+     </i>
+     <input aria-label="Volume" class="form-range" id="volumeSlider" max="1" min="0" step="0.01" type="range" value="0.8"/>
+    </div>
+    <div class="ms-auto d-flex align-items-center gap-2">
+     <button aria-pressed="false" class="btn btn-outline-secondary" data-bs-title="Toggle background music" data-bs-toggle="tooltip" id="btnBgm">
+      <i class="fa-solid fa-music me-1">
+      </i>
+      BGM
+     </button>
+     <button class="btn btn-light d-none d-md-inline-flex" data-bs-title="Back 10s" data-bs-toggle="tooltip" id="btnSkipBack">
+      <i class="fa-solid fa-rotate-left">
+      </i>
+     </button>
+     <button class="btn btn-light d-none d-md-inline-flex" data-bs-title="Forward 10s" data-bs-toggle="tooltip" id="btnSkipFwd">
+      <i class="fa-solid fa-rotate-right">
+      </i>
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Hidden audio elements -->
+  <audio crossorigin="anonymous" id="narrationAudio" preload="auto">
+  </audio>
+  <audio crossorigin="anonymous" id="bgmAudio" loop="" preload="auto">
+  </audio>
+  <!-- Footer (Public Experience Footer) -->
+  <style>
+   .ts-footer { background:#faf7fb; border-top:1px solid #eee; color:#555; }
+    .ts-footer a { color: var(--ts-secondary); text-decoration:none; }
+    .ts-footer a:hover { text-decoration:underline; }
+    .ts-footer .shortcut { color:#333; }
+    .ts-footer .shortcut:hover { color: var(--ts-primary); }
+  </style>
+  <footer class="ts-footer py-3 mt-auto footer-with-sidebar">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center">
+     <img alt="Logo" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:22px"/>
+     <span class="small">
+      © 2025 Tribal Storyteller
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a class="shortcut" href="./map_page.html">
+      <i class="fa-solid fa-compass me-1">
+      </i>
+      Explore
+     </a>
+     <a class="shortcut" href="./search_results.html">
+      <i class="fa-solid fa-magnifying-glass me-1">
+      </i>
+      Search
+     </a>
+     <a class="small" href="./home_page.html#terms">
+      Terms
+     </a>
+     <a class="small" href="./home_page.html#privacy">
+      Privacy
+     </a>
+     <a class="small" href="./home_page.html#contact">
+      Contact
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Utility: format seconds -> mm:ss
+function formatTime(sec) {
+    if (!isFinite(sec)) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Enable Bootstrap tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(t => new bootstrap.Tooltip(t));
+
+    // System alert sample (simulate slow network)
+    setTimeout(() => {
+        const sysAlert = document.getElementById('systemAlert');
+        if (sysAlert) sysAlert.classList.remove('d-none');
+        setTimeout(() => sysAlert.classList.add('d-none'), 6000);
+    }, 1200);
+
+    // Mock fetch content data
+    const mockContent = {
+        id: 'content-001',
+        title: "The River's Song",
+        imageUrl: 'https://picsum.photos/seed/river-song/1200/675',
+        audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+        bgmUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+        fullText: "At dawn, the river hummed softly, carrying stories of distant hills. Children listened as elders spoke of spirits that danced upon the water. The village woke to the rhythm of drums, and the river sang their names.",
+        // Simple sync data: tokens with start time (sec) and optional end
+        syncData: []
+    };
+
+    // Build simple syncData: each word spaced by 0.6s for demo
+    const words = mockContent.fullText.split(/\s+/);
+    let t = 0;
+    mockContent.syncData = words.map((w, i) => ({
+        index: i,
+        token: w,
+        start: (t += 0.6) - 0.6,
+        end: t
+    }));
+
+    // Elements
+    const img = document.getElementById('contentImage');
+    const imgSk = document.getElementById('imageSkeleton');
+    const textSk = document.getElementById('textSkeleton');
+    const textContainer = document.getElementById('syncTextContainer');
+    const metaDuration = document.getElementById('metaDuration');
+
+    const audio = document.getElementById('narrationAudio');
+    const bgm = document.getElementById('bgmAudio');
+
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const playIcon = document.getElementById('playIcon');
+    const seekBar = document.getElementById('seekBar');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const currentTimeLabel = document.getElementById('currentTimeLabel');
+    const durationLabel = document.getElementById('durationLabel');
+    const autoScrollSwitch = document.getElementById('autoScrollSwitch');
+    const btnBgm = document.getElementById('btnBgm');
+    const btnSkipBack = document.getElementById('btnSkipBack');
+    const btnSkipFwd = document.getElementById('btnSkipFwd');
+
+    // Load media
+    img.addEventListener('load', () => {
+        imgSk.classList.add('d-none');
+        img.classList.remove('d-none');
+    });
+    img.src = mockContent.imageUrl;
+
+    audio.src = mockContent.audioUrl;
+    bgm.src = mockContent.bgmUrl;
+    audio.volume = parseFloat(volumeSlider.value);
+    bgm.volume = 0.25; // softer background
+
+    let isSeeking = false;
+    let autoScroll = true;
+    let activeIndex = -1;
+
+    // Build synchronized tokens
+    function renderTokens() {
+        textContainer.innerHTML = '';
+        mockContent.syncData.forEach((item, i) => {
+            const span = document.createElement('span');
+            span.className = 'sync-token';
+            span.dataset.start = item.start;
+            span.dataset.end = item.end;
+            span.dataset.index = i;
+            span.textContent = item.token + ' ';
+            textContainer.appendChild(span);
+        });
+        textSk.classList.add('d-none');
+    }
+    renderTokens();
+
+    // Playback events
+    audio.addEventListener('loadedmetadata', () => {
+        seekBar.max = audio.duration.toString();
+        durationLabel.textContent = formatTime(audio.duration);
+        metaDuration.textContent = formatTime(audio.duration);
+        btnPlayPause.disabled = false;
+    });
+    audio.addEventListener('timeupdate', () => {
+        if (!isSeeking) {
+            seekBar.value = audio.currentTime.toString();
+        }
+        currentTimeLabel.textContent = formatTime(audio.currentTime);
+        // Update highlight based on currentTime
+        const ct = audio.currentTime;
+        let newIndex = activeIndex;
+        // Find token whose [start,end] contains ct
+        for (let i = 0; i < mockContent.syncData.length; i++) {
+            const s = mockContent.syncData[i];
+            if (ct >= s.start && ct < s.end) {
+                newIndex = i;
+                break;
+            }
+        }
+        if (newIndex !== activeIndex) {
+            if (activeIndex >= 0) {
+                const prev = textContainer.querySelector(`span[data-index="${activeIndex}"]`);
+                prev && prev.classList.remove('active');
+                prev && prev.classList.add('visited');
+            }
+            activeIndex = newIndex;
+            const curr = textContainer.querySelector(`span[data-index="${activeIndex}"]`);
+            if (curr) {
+                curr.classList.add('active');
+                if (autoScroll) {
+                    curr.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }
+            }
+        }
+    });
+    audio.addEventListener('play', () => {
+        playIcon.classList.remove('fa-play');
+        playIcon.classList.add('fa-pause');
+    });
+    audio.addEventListener('pause', () => {
+        playIcon.classList.remove('fa-pause');
+        playIcon.classList.add('fa-play');
+    });
+    audio.addEventListener('ended', () => {
+        Swal.fire({
+            icon: 'success',
+            title: 'Playback finished',
+            timer: 1800,
+            showConfirmButton: false
+        });
+    });
+    audio.addEventListener('error', () => {
+        Swal.fire({
+            icon: 'error',
+            title: 'Audio failed to load',
+            text: 'Please try again later.'
+        });
+    });
+
+    // Controls
+    btnPlayPause.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play();
+            if (btnBgm.getAttribute('aria-pressed') === 'true') bgm.play();
+        } else {
+            audio.pause();
+            bgm.pause();
+        }
+    });
+    seekBar.addEventListener('input', (e) => {
+        isSeeking = true;
+        currentTimeLabel.textContent = formatTime(parseFloat(e.target.value));
+    });
+    seekBar.addEventListener('change', (e) => {
+        audio.currentTime = parseFloat(e.target.value);
+        isSeeking = false;
+    });
+    volumeSlider.addEventListener('input', (e) => {
+        audio.volume = parseFloat(e.target.value);
+    });
+    btnBgm.addEventListener('click', (e) => {
+        const isOn = btnBgm.getAttribute('aria-pressed') === 'true';
+        if (isOn) {
+            btnBgm.setAttribute('aria-pressed', 'false');
+            btnBgm.classList.remove('btn-secondary');
+            btnBgm.classList.add('btn-outline-secondary');
+            bgm.pause();
+            Swal.fire({
+                toast: true,
+                position: 'top',
+                icon: 'info',
+                title: 'Background music off',
+                timer: 1200,
+                showConfirmButton: false
+            });
+        } else {
+            btnBgm.setAttribute('aria-pressed', 'true');
+            btnBgm.classList.remove('btn-outline-secondary');
+            btnBgm.classList.add('btn-secondary');
+            if (!audio.paused) bgm.play();
+            Swal.fire({
+                toast: true,
+                position: 'top',
+                icon: 'success',
+                title: 'Background music on',
+                timer: 1200,
+                showConfirmButton: false
+            });
+        }
+    });
+    btnSkipBack.addEventListener('click', () => {
+        audio.currentTime = Math.max(0, audio.currentTime - 10);
+    });
+    btnSkipFwd.addEventListener('click', () => {
+        audio.currentTime = Math.min(audio.duration || audio.currentTime + 10, audio.currentTime + 10);
+    });
+    autoScrollSwitch.addEventListener('change', (e) => {
+        autoScroll = e.target.checked;
+    });
+
+    // Share & Save actions
+    document.getElementById('btnShare').addEventListener('click', () => {
+        Swal.fire({
+            title: 'Share this content',
+            input: 'text',
+            inputValue: window.location.href,
+            showCancelButton: true,
+            confirmButtonText: 'Copy link',
+        }).then(result => {
+            if (result.isConfirmed) {
+                navigator.clipboard.writeText(result.value || window.location.href);
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Link copied',
+                    timer: 1400,
+                    showConfirmButton: false
+                });
+            }
+        });
+    });
+    document.getElementById('btnSave').addEventListener('click', () => {
+        Swal.fire({
+            icon: 'success',
+            title: 'Saved to your library',
+            timer: 1300,
+            showConfirmButton: false
+        });
+    });
+
+    // Chart.js demo
+    const ctx = document.getElementById('engagementChart');
+    if (ctx) {
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Listens',
+                    data: [12, 19, 14, 22, 28, 25, 31],
+                    borderColor: getComputedStyle(document.documentElement).getPropertyValue('--color-info') || '#0099D2',
+                    backgroundColor: 'rgba(0,153,210,0.12)',
+                    tension: 0.3,
+                    fill: true,
+                    pointRadius: 3,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: true
+                    }
+                }
+            }
+        });
+    }
+
+    // Related table data & interactions
+    const relatedData = [{
+        title: 'Song of the Hills',
+        type: 'Song',
+        length: 185,
+        lang: 'Tamil',
+        date: '2024-10-02'
+    }, {
+        title: 'Legend of the Banyan',
+        type: 'Legend',
+        length: 312,
+        lang: 'Kannada',
+        date: '2024-07-14'
+    }, {
+        title: 'The Moonlit Dance',
+        type: 'Folk Story',
+        length: 248,
+        lang: 'Malayalam',
+        date: '2025-01-05'
+    }, {
+        title: 'Whispering Drums',
+        type: 'Song',
+        length: 201,
+        lang: 'Tamil',
+        date: '2024-11-23'
+    }, {
+        title: 'Temple Bells',
+        type: 'Legend',
+        length: 276,
+        lang: 'Telugu',
+        date: '2024-08-19'
+    }, {
+        title: 'Children of the River',
+        type: 'Folk Story',
+        length: 223,
+        lang: 'Tamil',
+        date: '2024-12-01'
+    }, ];
+    let sortKey = 'title';
+    let sortAsc = true;
+    let page = 1;
+    const pageSize = 6; // single page demo
+
+    function formatLen(s) {
+        return formatTime(s);
+    }
+
+    function formatDate(d) {
+        const dt = new Date(d + 'T00:00:00');
+        return dt.toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    }
+
+    function renderTable() {
+        const tbody = document.querySelector('#relatedTable tbody');
+        const typeFilter = document.getElementById('filterType').value;
+        const search = (document.getElementById('searchRelated').value || '').toLowerCase();
+        let rows = relatedData.filter(r => (!typeFilter || r.type === typeFilter) && (!search || r.title.toLowerCase().includes(search)));
+        rows.sort((a, b) => {
+            let vA = a[sortKey];
+            let vB = b[sortKey];
+            if (sortKey === 'date') {
+                vA = new Date(a.date);
+                vB = new Date(b.date);
+            }
+            if (sortKey === 'length') {
+                vA = a.length;
+                vB = b.length;
+            }
+            if (vA < vB) return sortAsc ? -1 : 1;
+            if (vA > vB) return sortAsc ? 1 : -1;
+            return 0;
+        });
+        const total = rows.length;
+        const start = (page - 1) * pageSize;
+        const paged = rows.slice(start, start + pageSize);
+        tbody.innerHTML = paged.map(r => `
+          <tr>
+            <td>${r.title}</td>
+            <td>${r.type}</td>
+            <td>${formatLen(r.length)}</td>
+            <td>${r.lang}</td>
+            <td>${formatDate(r.date)}</td>
+            <td>
+              <div class="btn-group btn-group-sm" role="group">
+                <a class="btn btn-light" href="./content_page.html" data-bs-toggle="tooltip" data-bs-title="Open"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <button class="btn btn-light btn-preview" data-title="${r.title}"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </td>
+          </tr>`).join('');
+        document.getElementById('paginationInfo').textContent = `Showing ${Math.min(total, start + 1)}–${Math.min(total, start + paged.length)} of ${total}`;
+        document.getElementById('prevPage').disabled = page === 1;
+        document.getElementById('nextPage').disabled = start + pageSize >= total;
+        // Refresh tooltips for new elements
+        [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]')).map(t => new bootstrap.Tooltip(t));
+        // Bind preview
+        document.querySelectorAll('.btn-preview').forEach(btn => btn.addEventListener('click', (ev) => {
+            const title = ev.currentTarget.getAttribute('data-title');
+            Swal.fire({
+                title: title,
+                text: 'Short preview is not available in demo.',
+                icon: 'info'
+            });
+        }));
+    }
+    renderTable();
+
+    document.querySelectorAll('#relatedTable thead th[role="button"]').forEach(th => th.addEventListener('click', () => {
+        const key = th.getAttribute('data-sort');
+        if (sortKey === key) {
+            sortAsc = !sortAsc;
+        } else {
+            sortKey = key;
+            sortAsc = true;
+        }
+        renderTable();
+    }));
+    document.getElementById('filterType').addEventListener('change', () => {
+        page = 1;
+        renderTable();
+    });
+    document.getElementById('searchRelated').addEventListener('input', () => {
+        page = 1;
+        renderTable();
+    });
+    document.getElementById('prevPage').addEventListener('click', () => {
+        if (page > 1) {
+            page--;
+            renderTable();
+        }
+    });
+    document.getElementById('nextPage').addEventListener('click', () => {
+        page++;
+        renderTable();
+    });
+
+});
+  </script>
+ </body>
+</html>
